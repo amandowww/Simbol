@@ -29,7 +29,7 @@ if (isset($_POST['update'])) {
             </div>
             <div class="card-body">
                 <form method="POST" enctype="multipart/form-data">
-                    <!-- <input type="hidden" name="id" value="<?= $user['id_dsn'] ?>"> -->
+                    <!-- <input type="text" name="id" value="<?= $user['id_mhs'] ?>"> -->
 
                     <div class="form-group">
                         <div class="custom-control custom-checkbox">

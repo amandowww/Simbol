@@ -18,10 +18,10 @@ $cekJudul = mysqli_query($con, "SELECT pengajuan_id FROM pengajuan WHERE id_mhs=
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between">
-    <h1 class="h3 mb-0 text-gray-800">Usulkan Topik</h1>
+    <h1 class="h3 mb-0 text-gray-800">Usulkan Skripsi</h1>
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="./">Home</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Usulkan Topik</li>
+        <li class="breadcrumb-item active" aria-current="page">Usulkan Skripsi</li>
     </ol>
 </div>
 
@@ -64,14 +64,14 @@ $cekJudul = mysqli_query($con, "SELECT pengajuan_id FROM pengajuan WHERE id_mhs=
                             <input type="hidden" name="id" value="<?= $userID ?>">
                             <input type="hidden" name="tp" value="<?= $tp['periode_id'] ?>">
                             <div class="form-group">
-                                <label for="">Judul Pembahasan/Proposal</label>
+                                <label for="">Judul Skripsi</label>
                                 <input type="text" name="judul"
                                     placeholder="Ex : Sistem Informasi Bimbingan Skripsi Online" class="form-control"
                                     required>
                             </div>
 
                             <div class="form-group">
-                                <label for="">Jenis Skripsi / TA</label>
+                                <label for="">Jenis Skripsi</label>
                                 <select name="jenis" class="form-control">
                                     <?php
 									$jenis = mysqli_query($con, "SELECT * FROM `tm_jenis` ORDER BY id ASC");
@@ -88,7 +88,7 @@ $cekJudul = mysqli_query($con, "SELECT pengajuan_id FROM pengajuan WHERE id_mhs=
 
 
                             <div class="form-group">
-                                <label for="">Pokok Masalah</label>
+                                <label for="">Abstrak</label>
                                 <textarea name="masalah" rows="3" class="form-control summernote" required></textarea>
                             </div>
                             <div class="form-group">

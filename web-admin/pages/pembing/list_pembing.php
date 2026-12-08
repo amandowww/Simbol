@@ -62,7 +62,6 @@ foreach ($pembing as $dp):?>
                }elseif ($dp['kesediaan']=='N') {
                     echo "<span class='badge badge-danger bg-gradient-danger text-white'>TIDAK BERSEDIA</span>";
                }
-
                 ?>
           </td>
           <td>

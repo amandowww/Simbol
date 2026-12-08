@@ -35,7 +35,7 @@ if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQ
 
 
         if (in_array($file_ext, $allowed_ext) === true) {
-            if ($file_size < 3044070) {
+            if ($file_size < 10485760) { // 10 MB dalam byte
                 $lokasi = '../../apl/file_skripsi/' . $kodefile . '.' . $file_ext;
                 move_uploaded_file($file_tmp, $lokasi);
                 $in = mysqli_query($con, "INSERT INTO tb_fileskripsi (id_mhs,pengajuan_id,nama_file,tgl_upload,tipe_file,ukuran_file,file,doc) VALUES('$mhs','$judul','$namadoc','$tgl','$file_ext', '$file_size', '$dok','$link_doc')");
@@ -45,7 +45,7 @@ if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQ
                     $msg = ['error' => 'Gagal Mengunggah File'];
                 }
             } else {
-                $msg = ['error' => 'Besar ukuran file (file size) maksimal 2 Mb!'];
+                $msg = ['error' => 'Besar ukuran file (file size) maksimal 10 Mb!'];
             }
         } else {
             $msg = ['error' => 'Ekstensi file tidak di izinkan!'];

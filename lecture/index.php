@@ -80,7 +80,7 @@ ORDER BY pembing.pembing_id ASC
     <meta name="description" content="">
     <meta name="author" content="">
     <link href="../logo.png" rel="icon">
-    <title>Lecture - Home</title>
+    <title>Dosen - Dashboard</title>
     <link href="../apl/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="../apl/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
     <link href="../apl/css/admin.min.css" rel="stylesheet">
@@ -107,7 +107,7 @@ ORDER BY pembing.pembing_id ASC
                 <div class="sidebar-brand-icon">
                     <img src="../logo.png">
                 </div>
-                <div class="sidebar-brand-text mx-3"><b>STT MALANG</b></div>
+                <div class="sidebar-brand-text mx-3"><b>TI UBB</b></div>
             </a>
             <hr class="sidebar-divider my-0">
             <li class="nav-item">
@@ -164,7 +164,6 @@ ORDER BY pembing.pembing_id ASC
                 </a>
             </li>
             <hr class="sidebar-divider">
-            <div class="version" id="version-ruangadmin"></div>
         </ul>
         <!-- Sidebar -->
         <div id="content-wrapper" class="d-flex flex-column">
@@ -174,8 +173,18 @@ ORDER BY pembing.pembing_id ASC
                     <button id="sidebarToggleTop" class="btn btn-link rounded-circle mr-3">
                         <i class="fa fa-bars"></i>
                     </button>
-                    <span class="text-white">BimTA</span>
                     <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown no-arrow">
+                        <span class="nav-link" href="" style="font-size: 12px;">
+                            <i class="fa fa-calendar mr-2"></i> TA. <?php if (empty($tp)) {
+                                                                        echo "Periode Tidak Aktif";
+                                                                    } else {
+                                                                        echo $tp['th_periode'];
+                                                                    }
+
+                                                                    ?>
+                        </span>
+                        </li>
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -338,7 +347,6 @@ ORDER BY pembing.pembing_id ASC
                             // echo 'Halaman Utama';
                             include "pages/home.php";
                         }
-
                         ?>
                     <!-- END SCRIPT HALAMAN DINAMIS/CONTENT DINAMIS -->
 
@@ -355,7 +363,7 @@ ORDER BY pembing.pembing_id ASC
                                         <p>Are you sure you want to logout ?</p>
                                         <button type="button" class="btn btn-outline-danger btn-sm mt-2"
                                             data-dismiss="modal"><i class="fa fa-times"></i> Cancel</button>
-                                        <a href="../start/logout.php"
+                                        <a href="../login/logout.php"
                                             class="btn btn-primary bg-gradient-primary btn-sm mt-2"><i
                                                 class="fa fa-sign-out-alt"></i> Logout</a>
                                     </center>
@@ -373,8 +381,7 @@ ORDER BY pembing.pembing_id ASC
                     <div class="copyright text-center my-auto">
                         <span>Copyright &copy; <script>
                             document.write(new Date().getFullYear());
-                            </script> - Developed by
-                            <b><a href="https://bimta.ypcode.my.id/" target="_blank">Yamin</a></b>
+                            </script> - <b>Teknolgi Informasi UBB</b>
                         </span>
                     </div>
                 </div>

@@ -1,6 +1,6 @@
+<?php
 if ($lt['pengirim_id'] == $userID && $lt['user_pengirim'] == 'mhs') {
-// echo "mhs punya
-<hr>";
+ echo "mhs punya";
 ?>
 <img class="img-profile rounded-circle shadow" src="../apl/img/<?= $user['fotomhs'] ?>"
     style="width: 40px;height: 40px;border:none">

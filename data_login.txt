@@ -1,0 +1,16 @@
+admin:
+    admin
+    admin
+
+mahasiswa:
+    defka@gmail.com/123123
+    123123
+
+dosen:
+pak iski:
+    123
+    123
+
+pak frans:
+    456
+    456

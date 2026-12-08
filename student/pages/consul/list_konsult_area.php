@@ -43,18 +43,18 @@
                     echo "<center class='alert alert-danger ml-3 mr-3'>Pembimbing Akademik Belum ditentukan </center>";
                 } else {
                 ?>
-                <a class="dropdown-item d-flex align-items-center"
-                    href="?pages=consult&chat=<?= base64_encode($pa['id_dsn']) ?>" style="cursor: pointer;">
-                    <div class="dropdown-list-image mr-3">
-                        <img class="rounded-circle" src="../apl/img/dosen/<?= $pa['foto'] ?: 'user.png' ?>"
-                            style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
-                        <div class="status-indicator bg-success"></div>
-                    </div>
-                    <div class="font-weight-bold">
-                        <div class="text-truncate"><?= $pa['nama_dosen'] ?></div>
-                        <div class="small badge badge-secondary" style="font-size: 12px;">Pembimbing Akademik</div>
-                    </div>
-                </a>
+                    <a class="dropdown-item d-flex align-items-center"
+                        href="?pages=consult&chat=<?= base64_encode($pa['id_dsn']) ?>" style="cursor: pointer;">
+                        <div class="dropdown-list-image mr-3">
+                            <img class="rounded-circle" src="../apl/img/dosen/<?= $pa['foto'] ?: 'user.png' ?>"
+                                style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
+                            <div class="status-indicator bg-success"></div>
+                        </div>
+                        <div class="font-weight-bold">
+                            <div class="text-truncate"><?= $pa['nama_dosen'] ?></div>
+                            <div class="small badge badge-secondary" style="font-size: 12px;">Pembimbing Akademik</div>
+                        </div>
+                    </a>
                 <?php
                 }
                 ?>
@@ -68,21 +68,21 @@
                 ?>
                 <?php foreach ($pembing as $dp) : ?>
 
-                <a class="dropdown-item d-flex align-items-center"
-                    href="?pages=consult&start=<?= base64_encode($dp['pembing_id']) ?>" style="cursor: pointer;">
-                    <div class="dropdown-list-image mr-3">
-                        <img class="rounded-circle" src="../apl/img/dosen/<?= $dp['foto'] ?>"
-                            style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
-                        <div class="status-indicator bg-success"></div>
-                    </div>
-                    <div class="font-weight-bold">
-                        <div class="text-truncate"><?= $dp['nama_dosen'] ?> </div>
-                        <div class="small badge badge-primary" style="font-size: 12px;">
-                            <!-- NIP.<?= $dp['nip'] ?> - -->
-                            Pembimbing Tugas Akhir [ <?= $dp['jenis'] ?> ]
+                    <a class="dropdown-item d-flex align-items-center"
+                        href="?pages=consult&start=<?= base64_encode($dp['pembing_id']) ?>" style="cursor: pointer;">
+                        <div class="dropdown-list-image mr-3">
+                            <img class="rounded-circle" src="../apl/img/dosen/<?= $dp['foto'] ?>"
+                                style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
+                            <div class="status-indicator bg-success"></div>
                         </div>
-                    </div>
-                </a>
+                        <div class="font-weight-bold">
+                            <div class="text-truncate"><?= $dp['nama_dosen'] ?> </div>
+                            <div class="small badge badge-primary" style="font-size: 12px;">
+                                <!-- NIP.<?= $dp['nip'] ?> - -->
+                                Pembimbing Tugas Akhir [ <?= $dp['jenis'] ?> ]
+                            </div>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
                 <!-- EndPemb TA -->
             </div>
@@ -133,30 +133,30 @@ ORDER BY tb_pesan.id_pesan DESC
                 } else {
                     // tampilkan daftar pesan
                 ?>
-                <?php
+                    <?php
                     foreach ($pesanTerkirim as $lt) : ?>
 
 
-                <a class="dropdown-item d-flex align-items-center" href="" style="cursor: pointer;">
-                    <div class="dropdown-list-image mr-3">
-                        <img class="img-fluid" src="../apl/img/dosen/<?= $lt['foto'] ?>"
-                            style="width: 35px;height: 35px;border-radius: 100%">
-                        <!-- 	<div class="status-indicator bg-success"></div> -->
-                    </div>
-                    <div class="font-weight-bold">
-                        <div class="text-truncate" style="max-width: 18rem;"><?= $lt['isi_pesan'] ?> </div>
+                        <a class="dropdown-item d-flex align-items-center" href="" style="cursor: pointer;">
+                            <div class="dropdown-list-image mr-3">
+                                <img class="img-fluid" src="../apl/img/dosen/<?= $lt['foto'] ?>"
+                                    style="width: 35px;height: 35px;border-radius: 100%">
+                                <!-- 	<div class="status-indicator bg-success"></div> -->
+                            </div>
+                            <div class="font-weight-bold">
+                                <div class="text-truncate" style="max-width: 18rem;"><?= $lt['isi_pesan'] ?> </div>
 
-                        <div class="small text-success" style="font-size: 12px;"><i class="fa fa-user"></i> Kepada
-                            <b><?= $lt['nama_dosen'] ?> <br>
-                                <span class="text-primary" style="font-size: 11px;"><i class="fa fa-clock"></i>
-                                    <?= date('d-m-Y- H:i:s', strtotime($lt['wkt'])) ?></span>
-                            </b>
-                        </div>
-                    </div>
+                                <div class="small text-success" style="font-size: 12px;"><i class="fa fa-user"></i> Kepada
+                                    <b><?= $lt['nama_dosen'] ?> <br>
+                                        <span class="text-primary" style="font-size: 11px;"><i class="fa fa-clock"></i>
+                                            <?= date('d-m-Y- H:i:s', strtotime($lt['wkt'])) ?></span>
+                                    </b>
+                                </div>
+                            </div>
 
-                </a>
+                        </a>
 
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 <?php
                 }
 
@@ -193,47 +193,47 @@ ORDER BY tb_pesan.id_pesan DESC
         if (isset($_GET['chat'])) {
             // echo "Chat area";
         ?>
-        <div class="card mb-5">
-            <div class="card-body">
-                <div>
-                    <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
-                            class="fas fa-share fa-2x"></i> Kepada </span>
-                    <a class="dropdown-item d-flex align-items-center bg-gradient-secondary text-white" href="#"
-                        style="cursor: pointer;border-radius: 50px;">
-                        <div class="dropdown-list-image mr-3">
+            <div class="card mb-5">
+                <div class="card-body">
+                    <div>
+                        <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
+                                class="fas fa-share fa-2x"></i> Kepada </span>
+                        <a class="dropdown-item d-flex align-items-center bg-gradient-secondary text-white" href="#"
+                            style="cursor: pointer;border-radius: 50px;">
+                            <div class="dropdown-list-image mr-3">
 
-                            <img class="rounded-circle" src="../apl/img/dosen/<?= $pa['foto'] ?>"
-                                style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
+                                <img class="rounded-circle" src="../apl/img/dosen/<?= $pa['foto'] ?>"
+                                    style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
 
+                            </div>
+                            <div class="font-weight-bold">
+                                <div class="text-truncate"><?= $pa['nama_dosen'] ?></div>
+                                <div class="small text-white"><i class="fa fa-user"></i> Pembimbing Akademik <i
+                                        class="fa fa-clock"></i> <?= date('H:i:s') ?></div>
+                            </div>
+                        </a>
+                    </div>
+                    <form method="POST" id="chatwithpa" enctype="multipart/form-data">
+
+                        <input type="hidden" name="user_id" value=" <?= $userID; ?>">
+                        <div class="form-group mt-3">
+                            <textarea name="pesan" id="pesan_pa" class="form-control" placeholder="Tuliskan disini .."
+                                required></textarea>
                         </div>
-                        <div class="font-weight-bold">
-                            <div class="text-truncate"><?= $pa['nama_dosen'] ?></div>
-                            <div class="small text-white"><i class="fa fa-user"></i> Pembimbing Akademik <i
-                                    class="fa fa-clock"></i> <?= date('H:i:s') ?></div>
+
+                        <div class="form-group">
+                            <div class="custom-file">
+                                <input name="file" type="file" class="custom-file-input" id="customFile">
+                                <label class="custom-file-label" for="customFile">Choose file</label>
+                            </div>
                         </div>
-                    </a>
+                        <div class="form-group mt-3">
+                            <button type="submit" id="send_new_message_to_pa" name="send_new_message_to_pa"
+                                class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
+                        </div>
+                    </form>
                 </div>
-                <form method="POST" id="chatwithpa" enctype="multipart/form-data">
-
-                    <input type="hidden" name="user_id" value=" <?= $userID; ?>">
-                    <div class="form-group mt-3">
-                        <textarea name="pesan" id="pesan_pa" class="form-control" placeholder="Tuliskan disini .."
-                            required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="custom-file">
-                            <input name="file" type="file" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Choose file</label>
-                        </div>
-                    </div>
-                    <div class="form-group mt-3">
-                        <button type="submit" id="send_new_message_to_pa" name="send_new_message_to_pa"
-                            class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
-                    </div>
-                </form>
             </div>
-        </div>
 
         <?php
         }
@@ -263,63 +263,63 @@ ORDER BY tb_pesan.id_pesan DESC
 		"));
 
         ?>
-        <div class="card mb-5">
-            <!-- 		<div class="card-header bg-gradient-primary text-white">
+            <div class="card mb-5">
+                <!-- 		<div class="card-header bg-gradient-primary text-white">
 		<h6 class="m-0 font-weight-bold text-light"><i class="fas fa-comments fa-2x text-white"></i> Chatting</h6>
 		</div> -->
-            <div class="card-body">
-                <div>
-                    <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
-                            class="fas fa-share fa-2x"></i> Kepada </span>
-                    <a class="dropdown-item d-flex align-items-center <?php if ($pemb['jenis'] == '1') {
+                <div class="card-body">
+                    <div>
+                        <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
+                                class="fas fa-share fa-2x"></i> Kepada </span>
+                        <a class="dropdown-item d-flex align-items-center <?php if ($pemb['jenis'] == '1') {
                                                                                 echo 'bg-gradient-primary';
                                                                             } else {
                                                                                 echo 'bg-gradient-info';
                                                                             } ?> text-white" href="#"
-                        style="cursor: pointer;border-radius: 50px;">
-                        <div class="dropdown-list-image mr-3">
+                            style="cursor: pointer;border-radius: 50px;">
+                            <div class="dropdown-list-image mr-3">
 
-                            <img class="rounded-circle" src="../apl/img/dosen/<?= $pemb['foto'] ?>"
-                                style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
+                                <img class="rounded-circle" src="../apl/img/dosen/<?= $pemb['foto'] ?>"
+                                    style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
 
+                            </div>
+                            <div class="font-weight-bold">
+                                <div class="text-truncate"><?= $pemb['nama_dosen'] ?></div>
+                                <div class="small text-gray-500"><i class="fa fa-user"></i> Pembimbing <?= $pemb['jenis'] ?>
+                                    - <i class="fa fa-clock"></i> <?= date('d-m-Y H:i:s') ?></div>
+                            </div>
+                        </a>
+                    </div>
+                    <form method="POST" id="chatWithDospem" enctype="multipart/form-data">
+                        <div class="form-group mt-3">
+                            <label for="">Subject/Topik Pembahasan</label>
+                            <input name="subyek" type="text" class="form-control" placeholder="Subject" required="">
                         </div>
-                        <div class="font-weight-bold">
-                            <div class="text-truncate"><?= $pemb['nama_dosen'] ?></div>
-                            <div class="small text-gray-500"><i class="fa fa-user"></i> Pembimbing <?= $pemb['jenis'] ?>
-                                - <i class="fa fa-clock"></i> <?= date('d-m-Y H:i:s') ?></div>
+                        <div class="form-group">
+                            <input type="hidden" name="periode" value="<?= $tp['periode_id'] ?>">
+                            <input type="hidden" name="judul" value="<?= $pemb['pengajuan_id'] ?>">
+                            <input type="hidden" name="pengirim" value="<?= $userID ?>">
+                            <input type="hidden" name="penerima" value="<?= $pemb['id_dsn'] ?>">
+                            <input type="hidden" name="pembing" value="<?= $pemb['pembing_id'] ?>">
+                            <input type="hidden" name="jenis_pemb" value="<?= $pemb['jenis'] ?>">
+                            <textarea name="pesan" id="pesan_dospem" class="form-control" placeholder="Tuliskan disini .."
+                                required></textarea>
                         </div>
-                    </a>
+
+                        <div class="form-group">
+                            <div class="custom-file">
+                                <input name="file" type="file" class="custom-file-input" id="customFile">
+                                <label class="custom-file-label" for="customFile">Choose file</label>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <button type="submit" id="send_new_message" name="send_new_message"
+                                class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
+                        </div>
+                    </form>
+
                 </div>
-                <form method="POST" id="chatWithDospem" enctype="multipart/form-data">
-                    <div class="form-group mt-3">
-                        <label for="">Subject/Topik Pembahasan</label>
-                        <input name="subyek" type="text" class="form-control" placeholder="Subject" required="">
-                    </div>
-                    <div class="form-group">
-                        <input type="hidden" name="periode" value="<?= $tp['periode_id'] ?>">
-                        <input type="hidden" name="judul" value="<?= $pemb['pengajuan_id'] ?>">
-                        <input type="hidden" name="pengirim" value="<?= $userID ?>">
-                        <input type="hidden" name="penerima" value="<?= $pemb['id_dsn'] ?>">
-                        <input type="hidden" name="pembing" value="<?= $pemb['pembing_id'] ?>">
-                        <input type="hidden" name="jenis_pemb" value="<?= $pemb['jenis'] ?>">
-                        <textarea name="pesan" id="pesan_dospem" class="form-control" placeholder="Tuliskan disini .."
-                            required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="custom-file">
-                            <input name="file" type="file" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Choose file</label>
-                        </div>
-                    </div>
-                    <div class="form-group mt-3">
-                        <button type="submit" id="send_new_message" name="send_new_message"
-                            class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
-                    </div>
-                </form>
-
             </div>
-        </div>
         <?php
 
         } else {
@@ -354,103 +354,103 @@ ORDER BY tb_pesan.id_pesan DESC
             $jmlPesan = mysqli_num_rows($newPesan);
             // END PESAN BARU
         ?>
-        <!-- // cek jika ada pesan baru yg dikirim oleh dosen -->
-        <?php
+            <!-- // cek jika ada pesan baru yg dikirim oleh dosen -->
+            <?php
 
             if ($jmlPesan > 0) {
                 // menampilkan daftar pesan baru		
             ?>
-        <div class="card mb-3">
-            <div class="card-header bg-gradient-success text-white">
-                <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-envelope-open"></i> Pesan Masuk
-                    <b>(<?= $jmlPesan ?>)</b>
-                </h6>
-            </div>
-            <div class="card-body">
-                <?php
+                <div class="card mb-3">
+                    <div class="card-header bg-gradient-success text-white">
+                        <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-envelope-open"></i> Pesan Masuk
+                            <b>(<?= $jmlPesan ?>)</b>
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <?php
                         foreach ($newPesan as $nm) : ?>
-                <form method="POST" enctype="multipart/form-data">
-                    <i class="fas fa-share fa-2x text-success mr-2"></i><b> Pesan Baru Dari ..</b>
-                    <a class="header1 expand dropdown-item d-flex align-items-center <?php if ($nm['jenis_pemb'] == 1) {
+                            <form method="POST" enctype="multipart/form-data">
+                                <i class="fas fa-share fa-2x text-success mr-2"></i><b> Pesan Baru Dari ..</b>
+                                <a class="header1 expand dropdown-item d-flex align-items-center <?php if ($nm['jenis_pemb'] == 1) {
                                                                                                         echo 'bg-primary';
                                                                                                     } else {
                                                                                                         echo 'bg-info';
                                                                                                     } ?> text-white mb-2"
-                        href="#" style="cursor: pointer;border-radius: 50px;">
-                        <div class="dropdown-list-image mr-3">
-                            <img class="rounded-circle" src="../apl/img/dosen/<?= $nm['foto'] ?>"
-                                style="width: 45px;height: 45px; border: 2px solid;border-radius: 100%">
-                            <div class="status-indicator bg-success"></div>
-                        </div>
-                        <div class="font-weight-bold">
-                            <div class="text-truncate">
-                                <i class="fa fa-user"> </i> <?= $nm['nama_dosen'] ?>
-                            </div>
-                            <div class="small text-white" style="text-transform: uppercase;">
-                                Pembimbing <?= $nm['jenis_pemb'] ?> . <i class="fa fa-clock"></i>
-                                <?= date('d-m-Y H:i:s', strtotime($nm['wkt'])) ?> <br>
-                                <span style="font-size: 9px;"><i class="fa fa-share"></i> <?= $nm['topik'] ?></span>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="header1">
+                                    href="#" style="cursor: pointer;border-radius: 50px;">
+                                    <div class="dropdown-list-image mr-3">
+                                        <img class="rounded-circle" src="../apl/img/dosen/<?= $nm['foto'] ?>"
+                                            style="width: 45px;height: 45px; border: 2px solid;border-radius: 100%">
+                                        <div class="status-indicator bg-success"></div>
+                                    </div>
+                                    <div class="font-weight-bold">
+                                        <div class="text-truncate">
+                                            <i class="fa fa-user"> </i> <?= $nm['nama_dosen'] ?>
+                                        </div>
+                                        <div class="small text-white" style="text-transform: uppercase;">
+                                            Pembimbing <?= $nm['jenis_pemb'] ?> . <i class="fa fa-clock"></i>
+                                            <?= date('d-m-Y H:i:s', strtotime($nm['wkt'])) ?> <br>
+                                            <span style="font-size: 9px;"><i class="fa fa-share"></i> <?= $nm['topik'] ?></span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="header1">
 
-                        <span class="mt-3">
-                            <div class="alert alert-light mt-2 mb-2">
-                                <span> <b>Topik : </b> <?= $nm['subyek'] ?> </span>
-                                <p class="mt-2"><?= $nm['isi_pesan'] ?></p>
-                            </div>
-                            <!-- tombol area -->
-                            <center>
-                                <?php
+                                    <span class="mt-3">
+                                        <div class="alert alert-light mt-2 mb-2">
+                                            <span> <b>Topik : </b> <?= $nm['subyek'] ?> </span>
+                                            <p class="mt-2"><?= $nm['isi_pesan'] ?></p>
+                                        </div>
+                                        <!-- tombol area -->
+                                        <center>
+                                            <?php
                                             if ($nm['document'] !== 'nofile') {
                                             ?>
-                                <a href="../files/<?= $nm['document'] ?>" target="_blank"
-                                    class='btn btn-success bg-gradient-success btn-sm'><i class="fa fa-file-alt"></i>
-                                    Dokumen</a>
-                                <?php
+                                                <a href="../files/<?= $nm['document'] ?>" target="_blank"
+                                                    class='btn btn-success bg-gradient-success btn-sm'><i class="fa fa-file-alt"></i>
+                                                    Dokumen</a>
+                                            <?php
                                             }
                                             ?>
-                            </center>
-                            <!-- edn tombol -->
+                                        </center>
+                                        <!-- edn tombol -->
 
-                        </span>
-
-
-                        <div class="form-group mt-3">
-                            <input type="hidden" name="periode" value="<?= $nm['tahun_bimbingan'] ?>">
-                            <input type="hidden" name="id" value="<?= $nm['id_pesan'] ?>">
-                            <input type="hidden" name="judul" value="<?= $nm['pengajuan_id'] ?>">
-                            <input type="hidden" name="topik" value="<?= $nm['topik'] ?>">
-                            <input type="hidden" name="subyek" value="<?= $nm['subyek'] ?>">
-                            <input type="hidden" name="pengirim" value="<?= $userID ?>">
-                            <input type="hidden" name="penerima" value="<?= $nm['id_dsn'] ?>">
-                            <input type="hidden" name="pembing" value="<?= $nm['pembing_id'] ?>">
-                            <input type="hidden" name="jenis_pemb" value="<?= $nm['jenis_pemb'] ?>">
-                            <textarea name="pesan" class="form-control" placeholder="Tuliskan disini .."></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="custom-file">
-                                <input name="file" type="file" class="custom-file-input" id="customFile">
-                                <label class="custom-file-label" for="customFile">Choose file</label>
-                            </div>
-                        </div>
-
-                        <div class="form-group mt-3">
-                            <button type="submit" name="balas" class="btn btn-outline-primary btn-sm"><i
-                                    class="fa fa-reply"></i> Balas</button>
-                            <a href="" class="btn btn-outline-warning btn-sm"><i class="fa fa-times"></i> Balas
-                                Nanti</a>
-                        </div>
-                    </div>
+                                    </span>
 
 
-                </form>
+                                    <div class="form-group mt-3">
+                                        <input type="hidden" name="periode" value="<?= $nm['tahun_bimbingan'] ?>">
+                                        <input type="hidden" name="id" value="<?= $nm['id_pesan'] ?>">
+                                        <input type="hidden" name="judul" value="<?= $nm['pengajuan_id'] ?>">
+                                        <input type="hidden" name="topik" value="<?= $nm['topik'] ?>">
+                                        <input type="hidden" name="subyek" value="<?= $nm['subyek'] ?>">
+                                        <input type="hidden" name="pengirim" value="<?= $userID ?>">
+                                        <input type="hidden" name="penerima" value="<?= $nm['id_dsn'] ?>">
+                                        <input type="hidden" name="pembing" value="<?= $nm['pembing_id'] ?>">
+                                        <input type="hidden" name="jenis_pemb" value="<?= $nm['jenis_pemb'] ?>">
+                                        <textarea name="pesan" class="form-control" placeholder="Tuliskan disini .."></textarea>
+                                    </div>
 
-                <?php endforeach; ?>
-                <!-- SCRIPT / PROSES BALAS PESAN DARI PEMBIMBING -->
-                <?php
+                                    <div class="form-group">
+                                        <div class="custom-file">
+                                            <input name="file" type="file" class="custom-file-input" id="customFile">
+                                            <label class="custom-file-label" for="customFile">Choose file</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group mt-3">
+                                        <button type="submit" name="balas" class="btn btn-outline-primary btn-sm"><i
+                                                class="fa fa-reply"></i> Balas</button>
+                                        <a href="" class="btn btn-outline-warning btn-sm"><i class="fa fa-times"></i> Balas
+                                            Nanti</a>
+                                    </div>
+                                </div>
+
+
+                            </form>
+
+                        <?php endforeach; ?>
+                        <!-- SCRIPT / PROSES BALAS PESAN DARI PEMBIMBING -->
+                        <?php
                         if (isset($_POST['balas'])) {
                             $array  = array('jpg', 'jpeg', 'png', 'doc', 'docx', 'ppt', 'pptx', 'pdf', 'zip', 'rar', 'xls', 'xlsx',);
                             $periode            = intval($_POST['periode']);
@@ -510,10 +510,10 @@ ORDER BY tb_pesan.id_pesan DESC
                             }
                         }
                         ?>
-                <!-- end SCRIPT / PROSES BALAS PESAN DARI PEMBIMBING -->
-            </div>
-        </div>
-        <?php
+                        <!-- end SCRIPT / PROSES BALAS PESAN DARI PEMBIMBING -->
+                    </div>
+                </div>
+            <?php
                 // end daftar pesan baru
             }
 

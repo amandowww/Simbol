@@ -1,9 +1,10 @@
-<?php 
+<?php
 session_start();
 include "../config/databases.php";
- ?>
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,14 +12,14 @@ include "../config/databases.php";
   <meta name="description" content="">
   <meta name="author" content="">
   <link href="../logo.png" rel="icon">
-  <title>BIMTA - Login</title>
+  <title>SIMBOL - Login</title>
   <link href="../apl/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="../apl/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
   <link href="../apl/css/admin.min.css" rel="stylesheet">
 
 </head>
 
-<body class="bg-gradient-login">
+<body class="bg-gradient-primary">
   <!-- Login Content -->
   <div class="container-login">
     <div class="row justify-content-center">
@@ -29,76 +30,92 @@ include "../config/databases.php";
               <div class="col-lg-12">
                 <div class="login-form">
                   <div class="text-center">
-                  	<img src="../logo.png" class="img-fluid" width="100">
-                    <h1 class="h4 text-gray-900 mb-4">Administrator</h1>
+                    <img src="../logo.png" class="img-fluid" width="100">
+                    <hr>
+                    <h1 class="h4 text-gray-900 mb-4">Login <b>SIMBOL</b></h1>
                   </div>
                   <p>
-<!-- Script Proses Login -->
-<?php  
-// tampilkan pesan jika inputan kosong                
-if (@$_SESSION['err']=='empty') {
-echo '<div class="alert alert-danger" id="alert">
-Email / Password Belum diisi ...
-</div>';
-}
-// tampilkan pesan jika email dan password tidak ada dalam database
-if (@$_SESSION['err']=='notfound') {
-echo '<div class="alert alert-danger" id="alert">
-Email / Password tidak ditemukan ...
-</div>';
-}
-// jika tombol login di klik
-if (isset($_POST['ubtn'])) {
-$mail = mysqli_escape_string($con,$_POST['umail']);
-$pass = sha1(mysqli_escape_string($con,$_POST['upass']));
-// cek jika email dan password tidak diisi
-if ($mail=="" || $pass=="") {
-$_SESSION['err']="empty";
-echo " <script>window.location='./';</script>";
-}else{
-  // query untuk menampilkan data admin berdaskan username dan password dan status Y
-$sql = mysqli_query($con,"SELECT `id`,`username`,`password` FROM tb_admin WHERE `username`='{$mail}' AND `password`='{$pass}' AND status='Y' ");
-$cekUser = mysqli_num_rows($sql);
-$d = mysqli_fetch_assoc($sql);
-// Jika data admin tidak ada dalam database
-if ($cekUser < 1) {
-$_SESSION['err']="notfound";
-echo "<script>window.location='./';</script>";
-}else{
+                    <?php
+                    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                      $userKey = mysqli_real_escape_string($con, $_POST['userkey']);
+                      $userPin = sha1(mysqli_real_escape_string($con, $_POST['userpin']));
+                      $userType = intval($_POST['role']);
+                      if ($userKey == "" || $userPin == "" || $userType == "") {
+                        echo ' <div class="alert alert-danger" id="alert">
+        Username / Password belum diisi ..
+        </div>';
+                      } else {
+                        if ($userType == 1) {
+                          // Dosen
+                          $sql = mysqli_query($con, "SELECT `id_dsn`,`nip`,`password` FROM tb_dsn WHERE nip='$userKey' AND password='$userPin' AND stt_akun='Y' ");
+                          $cekRow = mysqli_num_rows($sql);
+                          if ($cekRow < 1) {
+                            echo ' <div class="alert alert-danger" id="alert">
+        Username / Password Tidak ditemukan ..
+        </div>';
+                          } else {
+                            $ds = mysqli_fetch_assoc($sql);
+                            $_SESSION['upload_gambar'] = TRUE;
+                            $_SESSION['LECT_SES'] = $ds['id_dsn'];
+                            echo "
+        <script>
+        window.location.replace('../lecture/');  
+        </script>";
+                          }
+                        } elseif ($userType == 2) {
+                          // Mahasiswa
 
-  // jika data admin ada dalam databases maka login sukses dan hapus session pesan, dan buat session baru untuk admin
-  // lalu arahkan ke halaman admin : ../web-admin/
-unset($_SESSION['err']);
-$_SESSION['ADMIN_SESS']= $d['id'];
-echo "<script>window.location='../web-admin/';</script>";
-}
-}
-}
-?>
-<!-- End Script Proses Login -->
-                  	
+                          // Dosen
+                          $sql = mysqli_query($con, "SELECT `id_mhs`,`nim`,`password` FROM tb_mhs WHERE nim='$userKey' AND password='$userPin' AND status_akun='Y' ");
+                          $cekRow = mysqli_num_rows($sql);
+                          if ($cekRow < 1) {
+                            echo ' <div class="alert alert-danger" id="alert">
+        Username / Password Tidak ditemukan / atau akun tidak aktif..
+        </div>';
+                          } else {
+                            $dm = mysqli_fetch_assoc($sql);
+                            $_SESSION['upload_gambar'] = TRUE;
+                            $_SESSION['MHS_SES'] = $dm['id_mhs'];
+                            echo "
+        <script>
+        window.location.replace('../student/'); 
+        </script>";
+                          }
+                        } else {
+                          echo 'Not Found User Type';
+                        }
+                      }
+                    }
+                    ?>
+
                   </p>
                   <form method="POST" class="user">
                     <div class="form-group">
-                      <input type="email" name="umail" class="form-control" aria-describedby="emailHelp"
-                        placeholder="Email">
+                      <input type="number" name="userkey" class="form-control"
+                        placeholder="NIM/NIP">
                     </div>
                     <div class="form-group">
-                      <input type="password" name="upass" class="form-control" placeholder="Password">
+                      <input type="password" name="userpin" class="form-control" placeholder="Password">
                     </div>
-                    <div class="form-group">
+                    <div class="input-group mt-3">
+                      <select name="role" class="form-control">
+                        <option value="">Login Sebagai</option>
+                        <option value="1">Dosen</option>
+                        <option value="2">Mahasiswa</option>
+                      </select>
+                    </div>
+                    <div class="form-group mt-3">
                       <button type="submit" name="ubtn" class="btn btn-primary btn-block"><i class="fa fa-sign-in-alt"></i> Login</button>
                     </div>
                   </form>
-                  <!--<hr>-->
-                  <!--<div class="text-center">-->
-                  <!--  <a class="font-weight-bold small" href="">Akun Admin</a>-->
-                  <!--  <hr>-->
-                  <!--  email : admin@bimta <br>-->
-                  <!--  password : admin@bimta-->
-                  <!--</div>-->
-                  <!--<div class="text-center">-->
-                  <!--</div>-->
+
+                  <div class="text-center">
+                    <a class="font-weight-bold small" href="../?pages=register">Belum Punya Akun ?</a>
+
+                  </div>
+                  <div class="text-center">
+                    <a href="../">Back To Home</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -113,18 +130,18 @@ echo "<script>window.location='../web-admin/';</script>";
   <script src="../apl/vendor/jquery-easing/jquery.easing.min.js"></script>
   <!-- <script src="../apl/js/ruang-admin.min.js"></script> -->
   <script>
-$(document).ready(function () {
-// romove alert
-window.setTimeout(function () {
-$("#alert").fadeTo(500,0).slideUp(500,function () {
-$(this).remove();
-});
-}, 1500);
+    $(document).ready(function() {
+      // romove alert
+      window.setTimeout(function() {
+        $("#alert").fadeTo(500, 0).slideUp(500, function() {
+          $(this).remove();
+        });
+      }, 1500);
 
 
 
-});
-</script>
+    });
+  </script>
 </body>
 
 </html>

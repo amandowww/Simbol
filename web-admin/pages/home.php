@@ -2,7 +2,7 @@
 $jmlMhs = mysqli_num_rows(mysqli_query($con,"SELECT id_mhs FROM tb_mhs "));
 $jmlDsn = mysqli_num_rows(mysqli_query($con,"SELECT id_dsn FROM tb_dsn "));
 $jmlJudul = mysqli_num_rows(mysqli_query($con,"SELECT pengajuan_id FROM pengajuan WHERE disetujui_kajur='Y' "));
-$on = mysqli_num_rows(mysqli_query($con,"SELECT pembing_id FROM pembing WHERE status_bimbingan='proses' "));
+$on = mysqli_num_rows(mysqli_query($con, "SELECT DISTINCT id_mhs FROM pembing WHERE status_bimbingan='proses'"));
  ?>
           <div class="d-sm-flex align-items-center justify-content-between mb-4">
             <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
@@ -59,11 +59,11 @@ $on = mysqli_num_rows(mysqli_query($con,"SELECT pembing_id FROM pembing WHERE st
                 <div class="card-body">
                   <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                      <div class="text-xs font-weight-bold text-uppercase mb-1">JUMLAH SKRIPSI/TA</div>
+                      <div class="text-xs font-weight-bold text-uppercase mb-1">JUMLAH PENGAJUAN JUDUL SKRIPSI</div>
                       <div class="h5 mb-0 mr-3 font-weight-bold text-black"> <?= $jmlJudul ?> </div>
                       <div class="mt-2 mb-0 text-muted text-xs">
                         <span class="text-white mr-2"><i class="fas fa-file-alt"></i> <?= $jmlJudul ?></span>
-                        <span class='text-white'>Jumlah Data Skripsi/TA</span>
+                        <span class='text-white'>Jumlah Pengajuan Judul Skripsi</span>
                       </div>
                     </div>
                     <div class="col-auto">

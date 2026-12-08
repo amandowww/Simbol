@@ -43,10 +43,11 @@ $d = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM pembing
             </td>
             <td>
                 <h4 align="center"><br>
-                    <!-- SEKOLAH TINGGI TRKNIK MALANG <br>  -->
+                    PROGRAM STUDI TEKNOLOGI INFORMASI <br> 
+                    FAKULTAS
                     <?= strtoupper($d['fakultas']) ?>
-                    <p align="center" style="font-size: 9px;">Alamat : Jl. Soekarno Hatta No.94, Mojolangu, Kec.
-                        Lowokwaru,Kota Malang, Jawa Timur 65142</p>
+                    <br>UNIVERSITAS BANGKA BELITUNG
+                    <p align="center" style="font-size: 9px;">Alamat : Jl. Balunijuk, Kec. Merawang, Kab. Bangka, Prov. Kepualauan Bangka Belitung</p>
                 </h4>
 
             </td>
@@ -56,12 +57,7 @@ $d = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM pembing
     <table width="100%">
         <tr>
             <td>
-                <div align="center">KARTU BUKTI KONSULTASI BIMBINGAN SKRIPSI/TUGAS AKHIR</div>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <p align="center"><?= strtoupper($d['fakultas']) ?></p>
+                <div align="center"><b>KARTU BUKTI BIMBINGAN SKRIPSI</b></div>
             </td>
         </tr>
     </table>
@@ -87,21 +83,8 @@ $d = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM pembing
             <td><?php echo $d['nama_dosen']; ?> - Pembimbing <?php echo $d['jenis']; ?> </td>
         </tr>
     </table>
-    <!-- <table width="100%">
-  <tr>
-    <td> -->
     <br>
 
-    <!-- </td>
-<td> -->
-
-    <!-- <table width="100%" border="1" class="tabel" cellpadding="3">
- 
-
-    </table> -->
-    <!-- </td>
-  </tr>
-</table> -->
     <table width="100%" border="1" class="tabel">
         <tr>
             <td>
@@ -138,9 +121,9 @@ $d = mysqli_fetch_assoc(mysqli_query($con, "SELECT * FROM pembing
 
         <tr>
             <td align="right" colspan="6" rowspan="" headers="">
-                <p>Malang, <?php echo date(" d F Y") ?> <br>
-                    <!-- Dekan FTIK </p> <br> <br>
-            <p><u><b>Dr.H.Nunu Burnahunddin,Lc,M.Ag</b></u> <br><b>NIP. 197305102000121002</b></p> -->
+                <p>Bangka, <?php echo date(" d F Y") ?> <br>
+                    Kepala Prodi Teknologi Informasi </p> <br> <br>
+            <p><u><b>Umar Faruq Vista, S.Kom.,M.Kom.</b></u> <br><b>NIP. 123123123123</b></p>
             </td>
         </tr>
     </table>

@@ -34,29 +34,29 @@
             <div class="mb-3 mt-3">
                 <?php
                 foreach ($mhsAkademik as $lmpa) : ?>
-                <?php
+                    <?php
                     // dapatkan pesan baru dari mhs
                     $getInbox = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(id) AS jmlInbox FROM tb_forum WHERE user_id=$lmpa[id_mhs] AND user_type='mhs' AND  user_id_to=$userID AND user_type='mhs' AND pesan_status='new' "));
 
                     ?>
 
-                <a class="dropdown-item d-flex align-items-center"
-                    href="?pages=consult&chat=<?= base64_encode($lmpa['id_mhs']) ?>" style="cursor: pointer;">
-                    <div class="dropdown-list-image mr-3">
-                        <img class="rounded-circle" src="../apl/img/<?= $lmpa['fotomhs'] ?>"
-                            style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
-                        <div class="status-indicator bg-success"></div>
-                    </div>
-                    <div class="font-weight-bold">
-                        <div class="text-truncate"><?= $lmpa['nama'] ?> </div>
-                        <div class="small" style="font-size: 12px;">NIM.<?= $lmpa['nim'] ?> - PRODI -
-                            <?= $lmpa['prodi'] ?>
+                    <a class="dropdown-item d-flex align-items-center"
+                        href="?pages=consult&chat=<?= base64_encode($lmpa['id_mhs']) ?>" style="cursor: pointer;">
+                        <div class="dropdown-list-image mr-3">
+                            <img class="rounded-circle" src="../apl/img/<?= $lmpa['fotomhs'] ?>"
+                                style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
+                            <div class="status-indicator bg-success"></div>
                         </div>
-                        <i class="fa fa-envelope-open"></i>
-                        <span class="badge badge-warning badge-counter"><?= $getInbox['jmlInbox'] ?></span>
+                        <div class="font-weight-bold">
+                            <div class="text-truncate"><?= $lmpa['nama'] ?> </div>
+                            <div class="small" style="font-size: 12px;">NIM.<?= $lmpa['nim'] ?> - PRODI -
+                                <?= $lmpa['prodi'] ?>
+                            </div>
+                            <i class="fa fa-envelope-open"></i>
+                            <span class="badge badge-warning badge-counter"><?= $getInbox['jmlInbox'] ?></span>
 
-                    </div>
-                </a>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
             <div class="card-header bg-gradient-primary text-white">
@@ -65,23 +65,23 @@
             <div class="mb-3 mt-3">
                 <?php foreach ($mhsBimbingan as $lb) : ?>
 
-                <a class="dropdown-item d-flex align-items-center"
-                    href="?pages=consult&start=<?= base64_encode($lb['pembing_id']) ?>" style="cursor: pointer;">
-                    <div class="dropdown-list-image mr-3">
-                        <img class="rounded-circle" src="../apl/img/<?= $lb['fotomhs'] ?>"
-                            style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
-                        <div class="status-indicator bg-success"></div>
-                    </div>
-                    <div class="font-weight-bold">
-                        <div class="text-truncate"><?= $lb['nama'] ?> </div>
-                        <div class="small" style="font-size: 12px;">NIM.<?= $lb['nim'] ?> - PRODI - <?= $lb['prodi'] ?>
+                    <a class="dropdown-item d-flex align-items-center"
+                        href="?pages=consult&start=<?= base64_encode($lb['pembing_id']) ?>" style="cursor: pointer;">
+                        <div class="dropdown-list-image mr-3">
+                            <img class="rounded-circle" src="../apl/img/<?= $lb['fotomhs'] ?>"
+                                style="width: 40px;height: 40px; border: 2px;border-radius: 100%">
+                            <div class="status-indicator bg-success"></div>
                         </div>
-                        <!-- <i class="fa fa-envelope-open"></i>
+                        <div class="font-weight-bold">
+                            <div class="text-truncate"><?= $lb['nama'] ?> </div>
+                            <div class="small" style="font-size: 12px;">NIM.<?= $lb['nim'] ?> - PRODI - <?= $lb['prodi'] ?>
+                            </div>
+                            <!-- <i class="fa fa-envelope-open"></i>
                         <span class="badge badge-warning badge-counter"><?= $getInbox['jmlInbox'] ?></span>
                         <i class="fa fa-envelope"></i>
                         <span class="badge badge-success badge-counter"><?= $getInbox['jmlInbox'] ?></span> -->
-                    </div>
-                </a>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
         </div>
@@ -120,13 +120,13 @@
                     $kodePesan = $oldKode['kode'];
                 }
         ?>
-        <div class="card mb-5">
-            <div class="card-header bg-gradient-success text-white">
-                <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-comments fa-2x"></i> Percakapan</h6>
-            </div>
-            <div class="card-body">
-                <!-- manampilkan percakapan dengan dosen Mhs  -->
-                <?php
+                <div class="card mb-5">
+                    <div class="card-header bg-gradient-success text-white">
+                        <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-comments fa-2x"></i> Percakapan</h6>
+                    </div>
+                    <div class="card-body">
+                        <!-- manampilkan percakapan dengan dosen Mhs  -->
+                        <?php
                         // Tampilkan percakapan berdasarkan kode
                         $chatWithPa = mysqli_query($con, "SELECT * FROM tb_forum WHERE kode='$kodePesan' ORDER BY id ASC ");
                         foreach ($chatWithPa as $cwpa) {
@@ -134,39 +134,38 @@
 
                             // looping pesan 
                         ?>
-                <div <?= $cwpa['user_type'] == 'dsn' ? '' : 'style="float:right;border-radius:30px;"'; ?>>
+                            <div <?= $cwpa['user_type'] == 'dsn' ? '' : 'style="float:right;border-radius:30px;"'; ?>>
 
 
-                    <img class="img-profile rounded-circle shadow"
-                        src="../apl/<?= $cwpa['user_type'] == 'dsn' ? 'img/dosen/' . $user['foto'] . '' : '/img/' . $mhs['fotomhs']; ?>"
-                        style="width: 40px;height: 40px;border:none">
-                    <span
-                        class="alert <?= $cwpa['user_type'] == 'dsn' ? 'alert-success' : 'alert-secondary'; ?> shadow-sm"
-                        style="border: 1px dotted;padding: 4px;border-radius: 50px;"><i class="fas fa-share"></i>
-                        <?= $cwpa['user_type'] == 'dsn' ? 'Anda' : $mhs['nama']; ?>
-                    </span>
-                    <span class="alert alert-light" style="padding: 4px;border-radius: 50px;">
-                        <?= date('H:i', strtotime($cwpa['wkt'])) ?>
-                    </span>
-                    <!-- btn aksi  -->
-                    <?php
+                                <img class="img-profile rounded-circle shadow"
+                                    src="../apl/<?= $cwpa['user_type'] == 'dsn' ? 'img/dosen/' . $user['foto'] . '' : '/img/' . $mhs['fotomhs']; ?>"
+                                    style="width: 40px;height: 40px;border:none">
+                                <span
+                                    class="alert <?= $cwpa['user_type'] == 'dsn' ? 'alert-success' : 'alert-secondary'; ?> shadow-sm"
+                                    style="border: 1px dotted;padding: 4px;border-radius: 50px;"><i class="fas fa-share"></i>
+                                    <?= $cwpa['user_type'] == 'dsn' ? 'Anda' : $mhs['nama']; ?>
+                                </span>
+                                <span class="alert alert-light" style="padding: 4px;border-radius: 50px;">
+                                    <?= date('H:i', strtotime($cwpa['wkt'])) ?>
+                                </span>
+                                <!-- btn aksi  -->
+                                <?php
                                 if ($cwpa['user_id'] == $userID && $cwpa['user_type'] == 'dsn') {
                                 ?>
-                    <span>
-                        <button class="btn btn-default btn-sm" onclick="delMyMessegePa(<?= $cwpa['id'] ?>)"><i
-                                class="fa fa-trash text-danger"></i>
-                        </button>
-                    </span>
-                    <?php
+                                    <span>
+                                        <button onclick="delMyMessegePa(<?= $cwpa['id'] ?>)" class="btn btn-default btn-sm "><i
+                                                class="fa fa-trash text-danger"></i>
+                                        </button>
+                                    </span>
+                                <?php
                                 }
                                 ?>
+                            </div>
 
-                </div>
+                            <div class="alert <?= $cwpa['user_type'] == 'dsn' ? 'alert-light' : 'shadow-sm '; ?> mb-2"
+                                style="border-radius: 20px;">
 
-                <div class="alert <?= $cwpa['user_type'] == 'dsn' ? 'alert-light' : 'shadow-sm '; ?> mb-2"
-                    style="border-radius: 20px;">
-
-                    <?php
+                                <?php
                                 if ($cwpa['user_id'] == $userID && $cwpa['user_type'] == 'dsn') {
                                 } else {
                                     if ($cwpa['pesan_status'] == 'new') {
@@ -178,57 +177,57 @@
 
 
 
-                    <div class="table-responsive">
-                        <div class="pesan-view text-black-50 my-3 ">
-                            <?= htmlspecialchars_decode($cwpa['pesan']) ?>
-                        </div>
-                        <!-- tombol area -->
-                        <?php
+                                <div class="table-responsive">
+                                    <div class="pesan-view text-black-50 my-3 ">
+                                        <?= htmlspecialchars_decode($cwpa['pesan']) ?>
+                                    </div>
+                                    <!-- tombol area -->
+                                    <?php
                                     if ($cwpa['document'] !== 'nofile') {
                                     ?>
-                        <b class="text-black-50"><i class="fas fa-paperclip"></i> Lampiran</b>
-                        <br>
-                        <a href="../files/<?= $cwpa['document'] ?>" target="_blank"
-                            class="btn btn-secondary btn-sm shadow"
-                            style="cursor: pointer;text-decoration: none;border-radius:20px"><i
-                                class="fas fa-cloud-download-alt"></i>
-                            Download</a>
-                        <?php
+                                        <b class="text-black-50"><i class="fas fa-paperclip"></i> Lampiran</b>
+                                        <br>
+                                        <a href="../../apl/files/<?= $cwpa['document'] ?>" target="_blank"
+                                            class="btn btn-secondary btn-sm shadow"
+                                            style="cursor: pointer;text-decoration: none;border-radius:20px"><i
+                                                class="fas fa-cloud-download-alt"></i>
+                                            Download</a>
+                                    <?php
                                     }
                                     ?>
-                        <!-- end tombol -->
-                    </div>
+                                    <!-- end tombol -->
+                                </div>
 
 
 
-                </div>
+                            </div>
 
-                <?php
+                        <?php
                             // end looping pesan pa 
                         }
                         ?>
 
-                <div>
-                    <span style="border: 1px;padding: 4px;border-radius: 20px;"><i class="fas fa-share fa-2x"></i>
-                        Kepada </span>
-                    <a class="dropdown-item d-flex align-items-center bg-gradient-secondary text-white" href="#"
-                        style="cursor: pointer;border-radius: 50px;">
-                        <div class="dropdown-list-image mr-3">
+                        <div>
+                            <span style="border: 1px;padding: 4px;border-radius: 20px;"><i class="fas fa-share fa-2x"></i>
+                                Kepada </span>
+                            <a class="dropdown-item d-flex align-items-center bg-gradient-secondary text-white" href="#"
+                                style="cursor: pointer;border-radius: 50px;">
+                                <div class="dropdown-list-image mr-3">
 
-                            <img class="rounded-circle" src="../apl/img/<?= $mhs['fotomhs'] ?>"
-                                style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
+                                    <img class="rounded-circle" src="../apl/img/<?= $mhs['fotomhs'] ?>"
+                                        style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
 
+                                </div>
+                                <div class="font-weight-bold">
+
+                                    <div class="text-truncate"><?= $mhs['nama'] ?></div>
+                                    <div class="small text-white"><i class="fa fa-user"></i> Mahasiswa <i
+                                            class="fa fa-clock"></i> <?= date('H:i:s') ?></div>
+                                </div>
+                            </a>
                         </div>
-                        <div class="font-weight-bold">
-
-                            <div class="text-truncate"><?= $mhs['nama'] ?></div>
-                            <div class="small text-white"><i class="fa fa-user"></i> Mahasiswa <i
-                                    class="fa fa-clock"></i> <?= date('H:i:s') ?></div>
-                        </div>
-                    </a>
-                </div>
-                <form method="POST" id="chatwithpa" enctype="multipart/form-data">
-                    <?php
+                        <form method="POST" id="chatwithpa" enctype="multipart/form-data">
+                            <?php
                             if (mysqli_num_rows($chatWithPa)) {
                                 // ambil pesan terakhir untuk dibalas
                                 $lastMsg = mysqli_fetch_assoc(mysqli_query($con, "SELECT id FROM tb_forum WHERE kode='$kodePesan' AND user_type='mhs' ORDER BY id DESC "));
@@ -237,39 +236,48 @@
                                 }
                             }
                             ?>
-                    <input type="hidden" name="pesan_id" value="<?= $lastId; ?>">
-                    <input type="hidden" name="kode" value="<?= $kodePesan; ?>">
-                    <input type="hidden" name="user_id" value="<?= $userID; ?>">
-                    <input type="hidden" name="user_id_to" value="<?= $mhsId; ?>">
-                    <div class="form-group mt-3">
-                        <textarea name="pesan" id="pesan_pa" class="isi_pesan_untuk_pa form-control summernote"
-                            placeholder="Tuliskan disini .." required></textarea>
-                    </div>
+                            <input type="hidden" name="pesan_id" value="<?= $lastId; ?>">
+                            <input type="hidden" name="kode" value="<?= $kodePesan; ?>">
+                            <input type="hidden" name="user_id" value="<?= $userID; ?>">
+                            <input type="hidden" name="user_id_to" value="<?= $mhsId; ?>">
+                            <div class="form-group mt-3">
+                                <textarea name="pesan" id="pesan_pa" class="isi_pesan_untuk_pa form-control summernote"
+                                    placeholder="Tuliskan disini .." required></textarea>
+                            </div>
 
-                    <div class="form-group">
-
-                        <div class="btn btn-light btn-sm btn-file">
-                            <i class="fas fa-paperclip"></i> Attachment
-                            <input type="file" name="file" id="customFile">
+                            <div class="form-group">
+                            <div class="btn btn-light btn-sm btn-file">
+                                <i class="fas fa-paperclip"></i> Attachment
+                                <input type="file" id="customFile" name="file" accept="image/*,application/pdf,.docx,.doc,.pptx,.xlsx,.xls,.zip,.rar,.txt,.csv">
+                            </div>
+                            <label>
+                                <b>Max.10MB</b>
+                                <code>(jpg,jpeg,png,doc,docx,ppt,pptx,pdf,zip,rar, xls, xlsx)</code>
+                            </label>
+                            <!-- Add a container for file preview and cancel button -->
+                            <div id="filePreviewContainer" style="display: none;">
+                                <div id="filePreview" style="display: inline-block;">
+                                    <!-- Preview will be shown here -->
+                                </div>
+                                <button id="cancelFileButton" style="background: none; border: none; color: red; font-size: 20px; cursor: pointer;">
+                                    &times; <!-- "×" is the multiplication symbol, commonly used for a cancel button -->
+                                </button>
+                            </div>
                         </div>
-                        <label>
-                            <b>Max.2MB</b>
-                            <code>(jpg,jpeg,png,doc,docx,ppt,pptx,pdf,zip,rar, xls, xlsx)</code></label>
-                    </div>
-                    <div class="form-group">
-                        <button type="submit" id="send_to_mhs" name="send_to_mhs"
-                            class="btn btn-success bg-gradient-success btn-sm"><i class="fa fa-comment"></i> Kirim
-                            Pesan</button>
-                        <a href="?pages=consult" class="btn btn-outline-warning btn-sm"><i class="fa fa-times"></i>
-                            Kembali</a>
+                            <div class="form-group">
+                                <button type="submit" id="send_to_mhs" name="send_to_mhs"
+                                    class="btn btn-success bg-gradient-success btn-sm"><i class="fa fa-comment"></i> Kirim
+                                    Pesan</button>
+                                <a href="?pages=consult" class="btn btn-outline-warning btn-sm"><i class="fa fa-times"></i>
+                                    Kembali</a>
+
+                            </div>
+
+                        </form>
 
                     </div>
-
-                </form>
-
-            </div>
-        </div>
-        <?php
+                </div>
+            <?php
             }
             // tampilkan form untuk bimbingan skripsi 
             if (isset($_GET['start'])) {
@@ -300,64 +308,64 @@
 			"));
 
             ?>
-        <div class="card mb-4">
-            <div class="card-header bg-gradient-primary text-white">
-                <h6 class="m-0 font-weight-bold text-light"><i class="fas fa-comments fa-2x text-white"></i> Chatting
-                </h6>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
-                            class="fas fa-share fa-2x"></i> Kepada </span>
-                    <a class="dropdown-item d-flex align-items-center bg-gradient-primary text-white" href="#"
-                        style="cursor: pointer;border-radius: 50px;">
-                        <div class="dropdown-list-image mr-3">
-
-                            <img class="rounded-circle" src="../apl/img/<?= $mhs['fotomhs'] ?>"
-                                style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
-
-                        </div>
-                        <div class="font-weight-bold">
-                            <div class="text-truncate"><?= $mhs['nama'] ?></div>
-                            <div class="small text-gray-500">
-                                <i class="fa fa-user"></i> NIM.<?= $mhs['nim'] ?> - <i class="fa fa-graduation-cap"></i>
-                                <?= $mhs['prodi'] ?>
-                            </div>
-                            <span style="font-size: 12px;">
-                                Judul : <?= $mhs['judul'] ?>
-                            </span>
-                        </div>
-                    </a>
-                </div>
-                <div class="mt-3">
-                    <div class="py-2">
-                        <span class="badge badge-success shadow py-2"><i class="fas fa-paperclip"></i> LAMPIRAN :</span>
-                        <!-- <span><i class="fas fa-stream"></i> Topik Bimbingan : </span> -->
+                <div class="card mb-4">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h6 class="m-0 font-weight-bold text-light"><i class="fas fa-comments fa-2x text-white"></i> Chatting
+                        </h6>
                     </div>
-                </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="" style="border: 1px;padding: 4px;border-radius: 20px;"><i
+                                    class="fas fa-share fa-2x"></i> Kepada </span>
+                            <a class="dropdown-item d-flex align-items-center bg-gradient-primary text-white" href="#"
+                                style="cursor: pointer;border-radius: 50px;">
+                                <div class="dropdown-list-image mr-3">
+
+                                    <img class="rounded-circle" src="../apl/img/<?= $mhs['fotomhs'] ?>"
+                                        style="width: 40px;height: 40px; border: 2px solid;border-radius: 100%">
+
+                                </div>
+                                <div class="font-weight-bold">
+                                    <div class="text-truncate"><?= $mhs['nama'] ?></div>
+                                    <div class="small text-gray-500">
+                                        <i class="fa fa-user"></i> NIM.<?= $mhs['nim'] ?> - <i class="fa fa-graduation-cap"></i>
+                                        <?= $mhs['prodi'] ?>
+                                    </div>
+                                    <span style="font-size: 12px;">
+                                        Judul : <?= $mhs['judul'] ?>
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="mt-3">
+                            <div class="py-2">
+                                <span class="badge badge-success shadow py-2"><i class="fas fa-paperclip"></i> LAMPIRAN :</span>
+                                <!-- <span><i class="fas fa-stream"></i> Topik Bimbingan : </span> -->
+                            </div>
+                        </div>
 
 
-                <div class="row">
+                        <div class="row">
 
-                    <ul class="mailbox-attachments d-flex align-items-stretch clearfix mt-2">
+                            <ul class="mailbox-attachments d-flex align-items-stretch clearfix mt-2">
 
 
 
-                        <!-- Tampilkan file skripsi mahasiswa -->
-                        <?php
+                                <!-- Tampilkan file skripsi mahasiswa -->
+                                <?php
                                 $file = mysqli_query($con, "SELECT * FROM tb_fileskripsi WHERE id_mhs=$mhs[id_mhs] ORDER BY id_file ASC ");
                                 if (mysqli_num_rows($file) < 1) {
-                                    echo "<center><b>Tidak dokumen</b></center>";
+                                    echo "<center><b>Tidak ada dokumen</b></center>";
                                 } else {
                                 ?>
-                        <?php
+                                    <?php
 
 
                                     foreach ($file as $df) : ?>
 
 
-                        <li>
-                            <span class="mailbox-attachment-icon"> <?php
+                                        <li>
+                                            <span class="mailbox-attachment-icon"> <?php
                                                                                     if ($df['tipe_file'] == 'doc') {
                                                                                         echo "<i class='fas fa-file-word'></i> ";
                                                                                     } elseif ($df['tipe_file'] == 'docx') {
@@ -379,97 +387,97 @@
                                                                                     }
                                                                                     ?></span>
 
-                            <div class="mailbox-attachment-info">
+                                            <div class="mailbox-attachment-info">
 
-                                <a href="#" class="mailbox-attachment-name"><i class="fas fa-paperclip"></i>
-                                    <?= $df['nama_file'] ?></a>
-                                <span class="mailbox-attachment-size clearfix mt-1">
-                                    <span><?= $df['ukuran_file'] ?> KB</span>
+                                                <a href="#" class="mailbox-attachment-name"><i class="fas fa-paperclip"></i>
+                                                    <?= $df['nama_file'] ?></a>
+                                                <span class="mailbox-attachment-size clearfix mt-1">
+                                                    <span><?= $df['ukuran_file'] ?> KB</span>
 
-                                    <a href="<?= $df['file'] == 'nofile' ? $df['doc'] : '../apl/file_skripsi/' . $df['file'] . ''  ?>"
-                                        target="_blank" class="btn btn-default btn-sm float-right"><i
-                                            class="fas fa-cloud-download-alt"></i> View</a>
+                                                    <a href="<?= $df['file'] == 'nofile' ? $df['doc'] : '../apl/file_skripsi/' . $df['file'] . ''  ?>"
+                                                        target="_blank" class="btn btn-default btn-sm float-right"><i
+                                                            class="fas fa-cloud-download-alt"></i> View</a>
 
-                                </span>
-                            </div>
-                        </li>
-                        <?php endforeach; ?>
-                    </ul>
-                    <?php
+                                                </span>
+                                            </div>
+                                        </li>
+                                    <?php endforeach; ?>
+                            </ul>
+                        <?php
                                 }
 
 
                         ?>
 
-                    <!-- end file skripsi -->
-                </div>
-                <div class="mt-3">
-
-                    <div class="py-3" style="border-bottom: 1px dashed;">
-                        <span><i class="fas fa-stream"></i> Topik Bimbingan : </span>
-                        <ul style="list-style: none;">
-                            <?php
+                        <!-- end file skripsi -->
+                        </div>
+                        <div class="mt-3">
+                            <div class="py-3" style="border-bottom: 1px dashed;">
+                                <span><i class="fas fa-stream"></i> Topik Bimbingan : </span>
+                                <ul style="list-style: none;">
+                                    <?php
                                     // dapatkan topik sebelumnya 
                                     $getTopic = mysqli_query($con, "SELECT topik,subyek FROM tb_pesan WHERE pengajuan_id=$mhs[pengajuan_id] AND pembing_id=$bimbinganID GROUP BY topik ORDER BY id_pesan ASC  ");
                                     foreach ($getTopic as $gt) {
                                     ?>
-                            <li><a href="?pages=consult&topic=<?= base64_encode($gt['topik']); ?>"
-                                    class="badge badge-primary bg-gradient-primary py-2 mb-1 shadow-sm block"
-                                    style="border-radius: 30px;">#
-                                    <?= strtoupper($gt['subyek']); ?> <small><?= $gt['topik']; ?> </small></a></li>
-                            <?php
+                                        <li><a href="?pages=consult&topic=<?= base64_encode($gt['topik']); ?>"
+                                                class="badge badge-primary bg-gradient-primary py-2 mb-1 shadow-sm block"
+                                                style="border-radius: 30px;">#
+                                                <?= strtoupper($gt['subyek']); ?> <small><?= $gt['topik']; ?> </small></a></li>
+                                    <?php
                                     }
-
                                     ?>
-                        </ul>
+                                </ul>
+                            </div>
+                        </div>
+                        <form id="form_new_message" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="periode" value="<?= $tp['periode_id'] ?>">
+                            <input type="hidden" name="judul" value="<?= $mhs['pengajuan_id'] ?>">
+                            <input type="hidden" name="pengirim" value="<?= $userID ?>">
+                            <input type="hidden" name="penerima" value="<?= $mhs['id_mhs'] ?>">
+                            <input type="hidden" name="pembing" value="<?= $mhs['pembing_id'] ?>">
+                            <input type="hidden" name="jenis_pemb" value="<?= $mhs['jenis'] ?>">
+                            <div class="form-group mt-3">
+                                <label for="">Subject/Topik Pembahasan Baru</label>
+                                <input name="subyek" type="text" class="form-control" placeholder="Subject" required="">
+                            </div>
+                            <div class="form-group">
 
+                                <textarea name="pesan" class="form-control summernote" placeholder="Tuliskan disini .."
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="custom-file">
+                                    <input name="file" type="file" class="custom-file-input" id="customFile">
+                                    <label class="custom-file-label" for="customFile">Choose file</label>
+                                </div>
+                                <!-- Add a container for file preview and cancel button -->
+                            <div id="filePreviewContainer" style="display: none;">
+                                <div id="filePreview" style="display: inline-block;">
+                                    <!-- Preview will be shown here -->
+                                </div>
+                                <button id="cancelFileButton" style="background: none; border: none; color: red; font-size: 20px; cursor: pointer;">
+                                    &times; <!-- "×" is the multiplication symbol, commonly used for a cancel button -->
+                                </button>
+                            </div>
+                            </div>
+                            <div class="form-group mt-3">
+                                <button type="submit" name="send_new_message" id="send_new_message"
+                                    class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
+                            </div>
+                        </form>
 
                     </div>
                 </div>
-                <form id="form_new_message" method="POST" enctype="multipart/form-data">
-                    <input type="hidden" name="periode" value="<?= $tp['periode_id'] ?>">
-                    <input type="hidden" name="judul" value="<?= $mhs['pengajuan_id'] ?>">
-                    <input type="hidden" name="pengirim" value="<?= $userID ?>">
-                    <input type="hidden" name="penerima" value="<?= $mhs['id_mhs'] ?>">
-                    <input type="hidden" name="pembing" value="<?= $mhs['pembing_id'] ?>">
-                    <input type="hidden" name="jenis_pemb" value="<?= $mhs['jenis'] ?>">
-                    <div class="form-group mt-3">
-                        <label for="">Subject/Topik Pembahasan Baru</label>
-                        <input name="subyek" type="text" class="form-control" placeholder="Subject" required="">
-                    </div>
-                    <div class="form-group">
-
-                        <textarea name="pesan" class="form-control summernote" placeholder="Tuliskan disini .."
-                            required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="custom-file">
-                            <input name="file" type="file" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Choose file</label>
-                        </div>
-                    </div>
-                    <div class="form-group mt-3">
-                        <button type="submit" name="send_new_message" id="send_new_message"
-                            class="btn btn-outline-primary btn-sm"><i class="fa fa-comment"></i> Kirim Pesan</button>
-                    </div>
-                </form>
-
-            </div>
-        </div>
-        <?php
-
-
+            <?php
             }
-
-
             // <!-- area history bimbingan skripsi  -->
-
             if (isset($_GET['topic'])) {
                 $topikCode = base64_decode(mysqli_escape_string($con, $_GET['topic']));
-                $getTopik = mysqli_query($con, "SELECT * FROM tb_pesan WHERE topik='$topikCode' ORDER BY topik  ");
+                $getTopik = mysqli_query($con, "SELECT * FROM tb_pesan WHERE topik='$topikCode' ORDER BY topik");
                 $topikName = mysqli_fetch_assoc($getTopik);
-                $dosen = mysqli_fetch_assoc($pembing);
+                // $dosen = mysqli_fetch_assoc($pembing);
                 $mhs = mysqli_fetch_assoc(mysqli_query($con, "SELECT
 			tb_mhs.id_mhs,
 			tb_mhs.nim,
@@ -489,55 +497,54 @@
 			AND pengajuan.disetujui_kajur='Y'
 			ORDER BY pembing.pembing_id ASC
 			"));
-
             ?>
-        <!-- area chat -->
-        <div class="row">
-            <div class="col-lg-12">
+                <!-- area chat -->
+                <div class="row">
+                    <div class="col-lg-12">
 
 
-                <div class="card mb-4">
-                    <div class="card-header bg-gradient-success text-white">
+                        <div class="card mb-4">
+                            <div class="card-header bg-gradient-success text-white">
 
-                        <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-comments fa-2x"></i> Percakapan</h6>
-                    </div>
-                    <div class="card-body">
-                        <div class="my-3"><i class="fas fa-stream"></i> Topik : <b> <?= $topikName['subyek']; ?> </b>
-                        </div>
-                        <?php
+                                <h6 class="m-0 font-weight-bold text-light"><i class="fa fa-comments fa-2x"></i> Percakapan</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="my-3"><i class="fas fa-stream"></i> Topik : <b> <?= $topikName['subyek']; ?> </b>
+                                </div>
+                                <?php
                                 foreach ($getTopik as $lt) {
 
                                 ?>
-                        <div <?= $lt['user_pengirim'] == 'mhs' ? 'style="float: right;"' : '' ?>>
-                            <img class="img-profile rounded-circle shadow"
-                                src="../apl/<?= $lt['user_pengirim'] == 'dsn' ? 'img/dosen/' . $user['foto'] . '' : '/img/' . $mhs['fotomhs']; ?>"
-                                style="width: 40px;height: 40px;border:none">
-                            <span
-                                class="alert <?= $lt['user_pengirim'] == 'dsn' ? 'alert-success' : 'alert-danger'; ?> shadow-sm"
-                                style="border: 1px dotted;padding: 4px;border-radius: 50px;"><i
-                                    class="fas fa-share"></i>
-                                <?= $lt['user_pengirim'] == 'dsn' ? 'Anda' : $mhs['nama']; ?>
-                            </span>
-                            <span class="alert alert-light" style="padding: 4px;border-radius: 50px;">
-                                <?= date('H:i', strtotime($lt['wkt'])) ?>
-                            </span>
-                            <!-- btn aksi  -->
-                            <?php
+                                    <div <?= $lt['user_pengirim'] == 'mhs' ? 'style="float: right;"' : '' ?>>
+                                        <img class="img-profile rounded-circle shadow"
+                                            src="../apl/<?= $lt['user_pengirim'] == 'dsn' ? 'img/dosen/' . $user['foto'] . '' : '/img/' . $mhs['fotomhs']; ?>"
+                                            style="width: 40px;height: 40px;border:none">
+                                        <span
+                                            class="alert <?= $lt['user_pengirim'] == 'dsn' ? 'alert-success' : 'alert-danger'; ?> shadow-sm"
+                                            style="border: 1px dotted;padding: 4px;border-radius: 50px;"><i
+                                                class="fas fa-share"></i>
+                                            <?= $lt['user_pengirim'] == 'dsn' ? 'Anda' : $mhs['nama']; ?>
+                                        </span>
+                                        <span class="alert alert-light" style="padding: 4px;border-radius: 50px;">
+                                            <?= date('H:i', strtotime($lt['wkt'])) ?>
+                                        </span>
+                                        <!-- btn aksi  -->
+                                        <?php
                                         if ($lt['pengirim_id'] == $userID && $lt['user_pengirim'] == 'dsn') {
                                         ?>
-                            <span>
-                                <button onclick="delMyMessege(<?= $lt['id_pesan'] ?>)" class="btn btn-default btn-sm"><i
-                                        class="fa fa-trash text-danger"></i>
-                                </button>
-                            </span>
-                            <?php
+                                            <span>
+                                                <button onclick="delMyMessege(<?= $lt['id_pesan'] ?>)" class="btn btn-default btn-sm"><i
+                                                        class="fa fa-trash text-danger"></i>
+                                                </button>
+                                            </span>
+                                        <?php
                                         }
                                         ?>
-                        </div>
+                                    </div>
 
-                        <div class="alert <?= $lt['user_pengirim'] == 'dsn' ? 'alert-light' : 'shadow-sm'; ?> mb-2"
-                            style="border-radius: 20px;">
-                            <?php
+                                    <div class="alert <?= $lt['user_pengirim'] == 'dsn' ? 'alert-light' : 'shadow-sm'; ?> mb-2"
+                                        style="border-radius: 20px;">
+                                        <?php
                                         if ($lt['penerima_id'] == $userID && $lt['user_penerima'] == 'dsn') {
                                         } else {
                                             if ($lt['status_pesan'] == 'new') {
@@ -548,31 +555,31 @@
 
 
 
-                            <div class="table-responsive">
-                                <div class="pesan-view text-black-50 my-3 ">
-                                    <?= htmlspecialchars_decode($lt['isi_pesan']) ?>
-                                </div>
-                                <!-- tombol area -->
-                                <?php
+                                        <div class="table-responsive">
+                                            <div class="pesan-view text-black-50 my-3 ">
+                                                <?= htmlspecialchars_decode($lt['isi_pesan']) ?>
+                                            </div>
+                                            <!-- tombol area -->
+                                            <?php
                                             if ($lt['document'] !== 'nofile') {
                                             ?>
-                                <b class="text-black-50"><i class="fas fa-paperclip"></i> Lampiran</b>
-                                <br>
-                                <a href="../files/<?= $lt['document'] ?>" target="_blank"
-                                    class="btn btn-secondary btn-sm shadow"
-                                    style="cursor: pointer;text-decoration: none;border-radius:20px"><i
-                                        class="fas fa-cloud-download-alt"></i>
-                                    Download</a>
-                                <?php
+                                                <b class="text-black-50"><i class="fas fa-paperclip"></i> Lampiran</b>
+                                                <br>
+                                                <a href="../../apl/files/<?= $lt['document'] ?>" target="_blank"
+                                                    class="btn btn-secondary btn-sm shadow"
+                                                    style="cursor: pointer;text-decoration: none;border-radius:20px"><i
+                                                        class="fas fa-cloud-download-alt"></i>
+                                                    Download</a>
+                                            <?php
                                             }
                                             ?>
-                                <!-- end tombol -->
-                            </div>
+                                            <!-- end tombol -->
+                                        </div>
 
 
-                        </div>
+                                    </div>
 
-                        <?php
+                                <?php
 
                                 }
                                 ?>
@@ -580,51 +587,51 @@
 
 
 
-                        <!-- form balas pesan  -->
-                        <form id="form_reply_to_mhs_bimbingan" method="POST" id="formReplyToDospem"
-                            enctype="multipart/form-data">
+                                <!-- form balas pesan  -->
+                                <form id="form_reply_to_mhs_bimbingan" method="POST" id="formReplyToDospem"
+                                    enctype="multipart/form-data">
 
-                            <div class="form-group mt-3">
-                                <input type="hidden" id="periode" name="periode" value="<?= $lt['tahun_bimbingan'] ?>">
-                                <input type="hidden" id="id" name="id" value="<?= $lt['id_pesan'] ?>">
-                                <input type="hidden" id="judul" name="judul" value="<?= $lt['pengajuan_id'] ?>">
-                                <input type="hidden" id="topik" name="topik" value="<?= $lt['topik'] ?>">
-                                <input type="hidden" id="subyek" name="subyek" value="<?= $lt['subyek'] ?>">
-                                <input type="hidden" id="pengirim" name="pengirim" value="<?= $userID ?>">
-                                <input type="hidden" id="penerima" name="penerima" value="<?= $lt['penerima_id'] ?>">
-                                <input type="hidden" id="pembing" name="pembing" value="<?= $lt['pembing_id'] ?>">
-                                <input type="hidden" id="jenis_pemb" name="jenis_pemb" value="<?= $lt['jenis_pemb'] ?>">
-                                <textarea name="pesan" id="pesan_balas_dospem" class="form-control summernote"
-                                    placeholder="Tuliskan disini .." required></textarea>
+                                    <div class="form-group mt-3">
+                                        <input type="hidden" id="periode" name="periode" value="<?= $lt['tahun_bimbingan'] ?>">
+                                        <input type="hidden" id="id" name="id" value="<?= $lt['id_pesan'] ?>">
+                                        <input type="hidden" id="judul" name="judul" value="<?= $lt['pengajuan_id'] ?>">
+                                        <input type="hidden" id="topik" name="topik" value="<?= $lt['topik'] ?>">
+                                        <input type="hidden" id="subyek" name="subyek" value="<?= $lt['subyek'] ?>">
+                                        <input type="hidden" id="pengirim" name="pengirim" value="<?= $userID ?>">
+                                        <input type="hidden" id="penerima" name="penerima" value="<?= $lt['penerima_id'] ?>">
+                                        <input type="hidden" id="pembing" name="pembing" value="<?= $lt['pembing_id'] ?>">
+                                        <input type="hidden" id="jenis_pemb" name="jenis_pemb" value="<?= $lt['jenis_pemb'] ?>">
+                                        <textarea name="pesan" id="pesan_balas_dospem" class="form-control summernote"
+                                            placeholder="Tuliskan disini .." required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="btn btn-light btn-sm btn-file">
+                                            <i class="fas fa-paperclip"></i> Attachment
+                                            <input type="file" name="file" id="customFile">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="submit" id="btn_reply_to_mhs" name="btn_reply_to_mhs"
+                                            class="btn btn-success bg-gradient-success btn-sm"><i class="fa fa-reply"></i>
+                                            Kirim Pesan </button>
+                                        <a href="?pages=consult" class="btn btn-outline-warning btn-sm"><i
+                                                class="fa fa-times"></i>
+                                            Kembali</a>
+                                    </div>
+
+
+                                </form>
+                                <!-- end form balas pesan  -->
                             </div>
-                            <div class="form-group">
-                                <div class="btn btn-light btn-sm btn-file">
-                                    <i class="fas fa-paperclip"></i> Attachment
-                                    <input type="file" name="file" id="customFile">
-
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" id="btn_reply_to_mhs" name="btn_reply_to_mhs"
-                                    class="btn btn-success bg-gradient-success btn-sm"><i class="fa fa-reply"></i>
-                                    Kirim Pesan </button>
-                                <a href="?pages=consult" class="btn btn-outline-warning btn-sm"><i
-                                        class="fa fa-times"></i>
-                                    Kembali</a>
-                            </div>
+                        </div>
 
 
-                        </form>
-                        <!-- end form balas pesan  -->
+
+
                     </div>
                 </div>
-
-
-
-
-            </div>
-        </div>
-        <!-- end area chat  -->
+                <!-- end area chat  -->
         <?php
             }
 
@@ -643,233 +650,285 @@
 </div>
 
 <script>
-$(function() {
-    // consult_area()
-    $('#send_to_mhs').click(function(e) {
-        e.preventDefault();
-        let formData = new FormData($("#chatwithpa")[0]);
+    $(function() {
+        // consult_area()
+        $('#send_to_mhs').click(function(e) {
+            e.preventDefault();
+            let formData = new FormData($("#chatwithpa")[0]);
+            $.ajax({
+                type: "post",
+                url: "Models/send_mhs_pa.php",
+                data: formData,
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                dataType: "json",
+                beforeSend: function() {
+                    $('#send_to_mhs').prop('disabled', true);
+                    $('#send_to_mhs').html(
+                        `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
+                    );
+                },
+                complete: function() {
+                    $('#send_to_mhs').prop('disabled', false);
+                    $('#send_to_mhs').html(
+                        `<i class="fa fa-comment"></i> Kirim Pesan`);
+                },
+                success: function(response) {
+                    if (response.error) {
+                        toastr.warning(response.error, 'Warning', {
+                            positionClass: 'toast-top-right'
+                        })
+                    } else {
+                        toastr.success(response.sukses, 'Sukses', {
+                            positionClass: 'toast-top-right'
+                        })
+
+                        window.setTimeout(function() {
+                            window.location.reload()
+                        }, 1500);
+
+                    }
+
+
+                }
+            });
+            // return false;
+        })
+
+
+        // send new msg to mhs bimbingan ta 
+        $('#send_new_message').click(function(e) {
+            e.preventDefault();
+            let formData = new FormData($("#form_new_message")[0]);
+            $.ajax({
+                type: "post",
+                url: "Models/send_new_msg_mhs.php",
+                data: formData,
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                dataType: "json",
+                beforeSend: function() {
+                    $('#send_new_message').prop('disabled', true);
+                    $('#send_new_message').html(
+                        `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
+                    );
+                },
+                complete: function() {
+                    $('#send_new_message').prop('disabled', false);
+                    $('#send_new_message').html(
+                        `<i class="fa fa-comment"></i> Kirim Pesan`);
+                },
+                success: function(response) {
+                    if (response.error) {
+                        toastr.warning(response.error, 'Warning', {
+                            positionClass: 'toast-top-right'
+                        })
+                    } else {
+                        toastr.success(response.sukses, 'Sukses', {
+                            positionClass: 'toast-top-right'
+                        })
+
+                        window.setTimeout(function() {
+                            window.location.reload()
+                        }, 1500);
+
+                    }
+
+
+                }
+            });
+            // return false;
+        })
+
+        // balas pesan ke mhs bimbingan 
+        $('#btn_reply_to_mhs').click(function(e) {
+            e.preventDefault();
+            let formData = new FormData($("#form_reply_to_mhs_bimbingan")[0]);
+            $.ajax({
+                type: "post",
+                url: "Models/reply_msg_mhs.php",
+                data: formData,
+                enctype: 'multipart/form-data',
+                processData: false,
+                contentType: false,
+                dataType: "json",
+                beforeSend: function() {
+                    $('#btn_reply_to_mhs').prop('disabled', true);
+                    $('#btn_reply_to_mhs').html(
+                        `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
+                    );
+                },
+                complete: function() {
+                    $('#btn_reply_to_mhs').prop('disabled', false);
+                    $('#btn_reply_to_mhs').html(
+                        `<i class="fa fa-comment"></i> Kirim Pesan`);
+                },
+                success: function(response) {
+                    if (response.error) {
+                        toastr.warning(response.error, 'Warning', {
+                            positionClass: 'toast-top-right'
+                        })
+                    } else {
+                        toastr.success(response.sukses, 'Sukses', {
+                            positionClass: 'toast-top-right'
+                        })
+
+                        window.setTimeout(function() {
+                            window.location.reload()
+                        }, 1500);
+
+                    }
+
+
+                }
+            });
+            // return false;
+        })
+
+    })
+
+    // hapus pesan mhs akademik 
+    function delMyMessegePa(idPesan) {
+        // alert('terhapus');
         $.ajax({
             type: "post",
-            url: "Models/send_mhs_pa.php",
-            data: formData,
-            enctype: 'multipart/form-data',
-            processData: false,
-            contentType: false,
+            url: "Models/del_pesan_pa.php",
+            data: {
+                idPesan: idPesan
+            },
             dataType: "json",
-            beforeSend: function() {
-                $('#send_to_mhs').prop('disabled', true);
-                $('#send_to_mhs').html(
-                    `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
-                );
-            },
-            complete: function() {
-                $('#send_to_mhs').prop('disabled', false);
-                $('#send_to_mhs').html(
-                    `<i class="fa fa-comment"></i> Kirim Pesan`);
-            },
             success: function(response) {
-                if (response.error) {
-                    toastr.warning(response.error, 'Warning', {
-                        positionClass: 'toast-top-right'
-                    })
-                } else {
+                //  cek jika sukses 
+                if (response.sukses) {
                     toastr.success(response.sukses, 'Sukses', {
                         positionClass: 'toast-top-right'
                     })
-
-                    window.setTimeout(function() {
-                        window.location.reload()
-                    }, 1500);
-
+                } else {
+                    toastr.warning(response.sukses, 'Warning', {
+                        positionClass: 'toast-top-right'
+                    })
                 }
 
 
+                window.setTimeout(function() {
+                    window.location.reload()
+                }, 1000);
+
             }
         });
-        // return false;
-    })
+    }
 
-
-    // send new msg to mhs bimbingan ta 
-    $('#send_new_message').click(function(e) {
-        e.preventDefault();
-        let formData = new FormData($("#form_new_message")[0]);
+    // hapus pesan mhs bimbingan 
+    function delMyMessege(idPesan) {
         $.ajax({
             type: "post",
-            url: "Models/send_new_msg_mhs.php",
-            data: formData,
-            enctype: 'multipart/form-data',
-            processData: false,
-            contentType: false,
+            url: "Models/del_pesan_mhs_bimbingan.php",
+            data: {
+                idPesan: idPesan
+            },
             dataType: "json",
-            beforeSend: function() {
-                $('#send_new_message').prop('disabled', true);
-                $('#send_new_message').html(
-                    `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
-                );
-            },
-            complete: function() {
-                $('#send_new_message').prop('disabled', false);
-                $('#send_new_message').html(
-                    `<i class="fa fa-comment"></i> Kirim Pesan`);
-            },
             success: function(response) {
-                if (response.error) {
-                    toastr.warning(response.error, 'Warning', {
-                        positionClass: 'toast-top-right'
-                    })
-                } else {
+                //  cek jika sukses 
+                if (response.sukses) {
                     toastr.success(response.sukses, 'Sukses', {
                         positionClass: 'toast-top-right'
                     })
-
-                    window.setTimeout(function() {
-                        window.location.reload()
-                    }, 1500);
-
+                } else {
+                    toastr.warning(response.sukses, 'Warning', {
+                        positionClass: 'toast-top-right'
+                    })
                 }
 
 
+                window.setTimeout(function() {
+                    window.location.reload()
+                }, 1000);
+
             }
         });
-        // return false;
-    })
+    }
 
-    // balas pesan ke mhs bimbingan 
-    $('#btn_reply_to_mhs').click(function(e) {
-        e.preventDefault();
-        let formData = new FormData($("#form_reply_to_mhs_bimbingan")[0]);
+    function tandai(id) {
+        // tandai pesan terbaca 
         $.ajax({
             type: "post",
-            url: "Models/reply_msg_mhs.php",
-            data: formData,
-            enctype: 'multipart/form-data',
-            processData: false,
-            contentType: false,
+            url: "Models/tandai_pesan.php",
+            data: {
+                idPesan: id
+            },
             dataType: "json",
-            beforeSend: function() {
-                $('#btn_reply_to_mhs').prop('disabled', true);
-                $('#btn_reply_to_mhs').html(
-                    `<div class="fa fa-spin fa-spinner"></div> Please Wait...`
-                );
-            },
-            complete: function() {
-                $('#btn_reply_to_mhs').prop('disabled', false);
-                $('#btn_reply_to_mhs').html(
-                    `<i class="fa fa-comment"></i> Kirim Pesan`);
-            },
             success: function(response) {
-                if (response.error) {
-                    toastr.warning(response.error, 'Warning', {
-                        positionClass: 'toast-top-right'
-                    })
-                } else {
+                //  cek jika sukses 
+                if (response.sukses) {
                     toastr.success(response.sukses, 'Sukses', {
                         positionClass: 'toast-top-right'
                     })
-
-                    window.setTimeout(function() {
-                        window.location.reload()
-                    }, 1500);
-
+                } else {
+                    toastr.warning(response.sukses, 'Warning', {
+                        positionClass: 'toast-top-right'
+                    })
                 }
 
 
+                window.setTimeout(function() {
+                    window.location.reload()
+                }, 1000);
+
             }
         });
-        // return false;
-    })
+    }
+    document.getElementById('customFile').addEventListener('change', function(event) {
+        const fileInput = event.target;
+        const file = fileInput.files[0]; // Get the selected file
+        const previewContainer = document.getElementById('filePreview');
+        const filePreviewContainer = document.getElementById('filePreviewContainer');
+        const cancelButton = document.getElementById('cancelFileButton');
 
-})
+        // Show the preview container
+        filePreviewContainer.style.display = 'block';
 
-// hapus pesan mhs akademik 
-function delMyMessegePa(idPesan) {
-    // alert('terhapus');
-    $.ajax({
-        type: "post",
-        url: "Models/del_pesan_mhs_bimbingan.php",
-        data: {
-            idPesan: idPesan
-        },
-        dataType: "json",
-        success: function(response) {
-            //  cek jika sukses 
-            if (response.sukses) {
-                toastr.success(response.sukses, 'Sukses', {
-                    positionClass: 'toast-top-right'
-                })
+        // Clear any previous preview
+        previewContainer.innerHTML = '';
+
+        if (file) {
+            const fileType = file.type; // Get the file type (e.g., image/png, application/pdf)
+            const fileReader = new FileReader(); // Create a FileReader to read the file
+
+            if (fileType.startsWith('image/')) {
+                // If the file is an image, display the image preview
+                fileReader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result; // Set the image source to the file content
+                    img.style.maxWidth = '200px'; // Set a max-width for the preview image
+                    img.style.maxHeight = '200px'; // Set a max-height for the preview image
+                    img.style.objectFit = 'contain'; // Ensure the image fits inside the container
+                    previewContainer.appendChild(img); // Append the image to the preview container
+                };
+                fileReader.readAsDataURL(file); // Read the file as a data URL (for image previews)
+            } else if (fileType === 'application/pdf') {
+                // If the file is a PDF, display an icon or preview message
+                previewContainer.innerHTML = '<i class="fas fa-file-pdf" style="font-size: 50px; color: red;"></i> PDF file selected.';
+            } else if (fileType.startsWith('application/') || fileType.startsWith('text/')) {
+                // For other document types (like Word, Excel, etc.), show an icon
+                previewContainer.innerHTML = '<i class="fas fa-file" style="font-size: 50px;"></i> Document file selected.';
             } else {
-                toastr.warning(response.sukses, 'Warning', {
-                    positionClass: 'toast-top-right'
-                })
+                // If the file type is not supported, show a message
+                previewContainer.innerHTML = '<p>File type not supported for preview.</p>';
             }
 
-
-            window.setTimeout(function() {
-                window.location.reload()
-            }, 1000);
-
+            // Display the file name below the preview
+            const fileName = document.createElement('p');
+            fileName.textContent = `File Name: ${file.name}`; // Display the file name
+            previewContainer.appendChild(fileName); // Append the file name to the preview container
         }
+
+        // Cancel button functionality: Remove the file preview and reset the file input
+        cancelButton.addEventListener('click', function() {
+            fileInput.value = ''; // Reset the file input
+            previewContainer.innerHTML = ''; // Clear the preview
+            filePreviewContainer.style.display = 'none'; // Hide the preview container
+        });
     });
-}
-
-// hapus pesan mhs bimbingan 
-function delMyMessege(idPesan) {
-    $.ajax({
-        type: "post",
-        url: "Models/del_pesan_mhs_bimbingan.php",
-        data: {
-            idPesan: idPesan
-        },
-        dataType: "json",
-        success: function(response) {
-            //  cek jika sukses 
-            if (response.sukses) {
-                toastr.success(response.sukses, 'Sukses', {
-                    positionClass: 'toast-top-right'
-                })
-            } else {
-                toastr.warning(response.sukses, 'Warning', {
-                    positionClass: 'toast-top-right'
-                })
-            }
-
-
-            window.setTimeout(function() {
-                window.location.reload()
-            }, 1000);
-
-        }
-    });
-}
-
-function tandai(id) {
-    // tandai pesan terbaca 
-    $.ajax({
-        type: "post",
-        url: "Models/tandai_pesan.php",
-        data: {
-            idPesan: id
-        },
-        dataType: "json",
-        success: function(response) {
-            //  cek jika sukses 
-            if (response.sukses) {
-                toastr.success(response.sukses, 'Sukses', {
-                    positionClass: 'toast-top-right'
-                })
-            } else {
-                toastr.warning(response.sukses, 'Warning', {
-                    positionClass: 'toast-top-right'
-                })
-            }
-
-
-            window.setTimeout(function() {
-                window.location.reload()
-            }, 1000);
-
-        }
-    });
-}
 </script>

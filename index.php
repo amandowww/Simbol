@@ -8,9 +8,9 @@ $result = mysqli_query($con,"SELECT * FROM tb_info ORDER BY info_id ASC ");
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>BimTA - Sekolah Tinggi Teknik Malang</title>
-  <meta content="Sistem Informasi Bimbingan Skripsi Online | Sistem Informasi Bimbingan Tugas Akhir  " name="description">
-  <meta content="Sistem Informasi Bimbingan Skripsi Online | Sistem Informasi Bimbingan Tugas Akhir" name="keywords">
+  <title>Teknologi Informasi - UBB</title>
+  <meta content="Sistem Bimbingan Skripsi Online" name="description">
+  <meta content="Sistem Bimbingan Skripsi Online" name="keywords">
 
   <!-- Favicons -->
   <link href="logo.png" rel="icon">
@@ -45,9 +45,7 @@ $result = mysqli_query($con,"SELECT * FROM tb_info ORDER BY info_id ASC ");
     <div class="container d-flex align-items-center">
 
       <div class="logo me-auto">
-        <!-- <h1><a href="./"><b style="color: #3F51B5">Bim</b>TA</a></h1> -->
-        <!-- Uncomment below if you prefer to use an image logo -->
-         <h1><a href="./"><img src="logo.png"class="img-fluid"> <b style="color: #3F51B5">Bim</b>TA</a></h1>
+         <h1><a href="./"><img src="logo.png"class="img-fluid"> <b style="color: #363636">Teknologi Informasi</b> UBB</a></h1>
       </div>
 
       <nav id="navbar" class="navbar order-last order-lg-0">
@@ -62,18 +60,10 @@ $result = mysqli_query($con,"SELECT * FROM tb_info ORDER BY info_id ASC ");
             }
             ?>          
           <li><a class="nav-link scrollto" href="?pages=register">Register</a></li>
-          <li><a class="nav-link scrollto" href="./start/">Login</a></li>
+          <li><a class="nav-link scrollto" href="./login/">Login</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
-
-<!--       <div class="header-social-links d-flex align-items-center">
-        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></i></a>
-      </div> -->
-
     </div>
   </header><!-- End Header -->
   <?php 
@@ -97,14 +87,7 @@ $result = mysqli_query($con,"SELECT * FROM tb_info ORDER BY info_id ASC ");
 
     <div class="container">
       <div class="copyright">
-        &copy; 2021 <strong><span>bimTA</span></strong>. All Rights Reserved
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/scaffold-bootstrap-metro-style-template/ -->
-        Dev by <a href="">Fahad</a>
+        &copy; 2024 <strong><span>TI UBB</span></strong>. All Rights Reserved
       </div>
     </div>
   </footer><!-- End Footer -->

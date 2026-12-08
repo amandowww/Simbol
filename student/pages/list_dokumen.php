@@ -40,7 +40,7 @@ if (isset($_SESSION['MHS_SES'])) {
             aria-hidden="true">&times;</span></button>
     <ol>
         <li>File yang di Upload adalah file Skripsi yang akan di konsultasikan bersama dosen pembimbing</li>
-        <li>File Upload Max 2 MB</li>
+        <li>File Upload Max 10 MB</li>
         <li>Upload File Menjadi 1 File 1 BAB</li>
         <li>Tipe File : doc, docx,ppt, pptx, pdf</li>
     </ol>
@@ -71,7 +71,7 @@ if (isset($_SESSION['MHS_SES'])) {
                                 echo "<option value='$fd[file_name]'>$fd[file_name]</option>";
                             }
                             ?>
-                            <option value="lainya">Lainya </option>
+                            <option value="lainnya">Lainnya </option>
                         </select>
 
                     </div>
@@ -112,6 +112,15 @@ if (isset($_SESSION['MHS_SES'])) {
                                 <input name="file" type="file" class="custom-file-input" id="customFile">
                                 <label class="custom-file-label" for="customFile">Choose file</label>
                             </div>
+                            <!-- Add a container for file preview and cancel button -->
+                            <div id="filePreviewContainer" style="display: none;">
+                                <div id="filePreview" style="display: inline-block;">
+                                    <!-- Preview will be shown here -->
+                                </div>
+                                <button id="cancelFileButton" style="background: none; border: none; color: red; font-size: 20px; cursor: pointer;">
+                                    &times; <!-- "×" is the multiplication symbol, commonly used for a cancel button -->
+                                </button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <button type="submit" id="btnMhsUploadDoc"
@@ -132,12 +141,6 @@ if (isset($_SESSION['MHS_SES'])) {
                         </div>
                     </div>
                 </form>
-
-
-
-
-
-
             </div>
         </div>
     </div>
@@ -150,7 +153,6 @@ if (isset($_SESSION['MHS_SES'])) {
             <div class="card-body">
                 <div class="table-responsive">
                     <div class="row mb-4">
-
                         <ul class="mailbox-attachments d-flex align-items-stretch clearfix">
                             <?php
                             // daftar dokumen yg di upload
@@ -196,18 +198,12 @@ if (isset($_SESSION['MHS_SES'])) {
                             </li>
 
                             <?php endforeach; ?>
-
-
                         </ul>
-
                     </div>
-
-
                 </div>
             </div>
         </div>
     </div>
-
 </div>
 
 <script>
@@ -251,14 +247,63 @@ $(function() {
                     window.setTimeout(function() {
                         window.location.reload()
                     }, 1500);
-
                 }
-
-
             }
         });
         // return false;
     })
-
 })
+
+document.getElementById('customFile').addEventListener('change', function(event) {
+        const fileInput = event.target;
+        const file = fileInput.files[0]; // Get the selected file
+        const previewContainer = document.getElementById('filePreview');
+        const filePreviewContainer = document.getElementById('filePreviewContainer');
+        const cancelButton = document.getElementById('cancelFileButton');
+
+        // Show the preview container
+        filePreviewContainer.style.display = 'block';
+
+        // Clear any previous preview
+        previewContainer.innerHTML = '';
+
+        if (file) {
+            const fileType = file.type; // Get the file type (e.g., image/png, application/pdf)
+            const fileReader = new FileReader(); // Create a FileReader to read the file
+
+            if (fileType.startsWith('image/')) {
+                // If the file is an image, display the image preview
+                fileReader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result; // Set the image source to the file content
+                    img.style.maxWidth = '200px'; // Set a max-width for the preview image
+                    img.style.maxHeight = '200px'; // Set a max-height for the preview image
+                    img.style.objectFit = 'contain'; // Ensure the image fits inside the container
+                    previewContainer.appendChild(img); // Append the image to the preview container
+                };
+                fileReader.readAsDataURL(file); // Read the file as a data URL (for image previews)
+            } else if (fileType === 'application/pdf') {
+                // If the file is a PDF, display an icon or preview message
+                previewContainer.innerHTML = '<i class="fas fa-file-pdf" style="font-size: 50px; color: red;"></i> PDF file selected.';
+            } else if (fileType.startsWith('application/') || fileType.startsWith('text/')) {
+                // For other document types (like Word, Excel, etc.), show an icon
+                previewContainer.innerHTML = '<i class="fas fa-file" style="font-size: 50px;"></i> Document file selected.';
+            } else {
+                // If the file type is not supported, show a message
+                previewContainer.innerHTML = '<p>File type not supported for preview.</p>';
+            }
+
+            // Display the file name below the preview
+            const fileName = document.createElement('p');
+            fileName.textContent = `File Name: ${file.name}`; // Display the file name
+            previewContainer.appendChild(fileName); // Append the file name to the preview container
+        }
+
+        // Cancel button functionality: Remove the file preview and reset the file input
+        cancelButton.addEventListener('click', function() {
+            fileInput.value = ''; // Reset the file input
+            previewContainer.innerHTML = ''; // Clear the preview
+            filePreviewContainer.style.display = 'none'; // Hide the preview container
+        });
+    });
 </script>

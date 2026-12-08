@@ -43,9 +43,9 @@ if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQ
             // jika pesan melampirkan file
             if (in_array($file_ext, $array) === true) {
                 if (
-                    $file_size < 2000000
+                    $file_size < 10485760
                 ) {
-                    $lokasi = '../../files/' . $filenama . '.' . $file_ext;
+                    $lokasi = '../../apl/files/' . $filenama . '.' . $file_ext;
                     move_uploaded_file($file_tmp, $lokasi);
                     $is_send = mysqli_query($con, "INSERT INTO tb_pesan (pengajuan_id,pengirim_id,user_pengirim,penerima_id,user_penerima,topik,subyek,isi_pesan,document,pembing_id,jenis_pemb,wkt,tahun_bimbingan) VALUES ('$judul','$pengirim','mhs','$penerima','dsn','$topik','$subyek','$pesan','$dok','$pembing','$jenis_pemb','$wkt','$periode')  ");
                     if ($is_send) {

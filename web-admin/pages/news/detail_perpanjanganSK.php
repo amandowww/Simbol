@@ -47,7 +47,6 @@ $pa = mysqli_fetch_assoc(mysqli_query($con,"SELECT nama_dosen FROM tb_dsn WHERE 
 				<div class="col-lg-4">
 					<form method="post">
 						<input type="hidden" name="id" value="<?= $pengajuanID ?>">
-						<input type="hidden" name="newjudul" value="<?= $dr['revisi_judul'] ?>">
 						<input type="hidden" name="oldjudul" value="<?= $dr['judul'] ?>">
 					<button type="submit" name="ok" class="btn btn-success"><i class="fa fa-check"></i> SETUJUI</button>
 					<button type="submit" name="no" class="btn btn-danger"><i class="fa fa-times"></i> TOLAK</button>

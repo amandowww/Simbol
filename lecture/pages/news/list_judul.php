@@ -46,7 +46,7 @@
                   
                 </div>
                 <div class="col-lg-2">
-                  <a href="?pages=list_judul&details=<?= $detailID ?>&confirm=ok" onclick="return confirm('Apakah Yakin ?')" class="btn btn-primary bg-gradient-primary btn-block btn-sm text-white mt-3"><i class="fa fa-check"></i> Rekomendasi</a>
+                  <a href="?pages=list_judul&details=<?= $detailID ?>&confirm=ok" onclick="return confirm('Apakah Yakin ?')" class="btn btn-primary bg-gradient-primary btn-block btn-sm text-white mt-3"><i class="fa fa-check"></i> Setuju</a>
                   <a href="?pages=list_judul&details=<?= $detailID ?>&confirm=no" onclick="return confirm('Apakah Yakin ?')" class="btn btn-danger bg-gradient-danger btn-block btn-sm text-white"><i class="fa fa-times"></i> Tolak</a>
                 </div>
               </div>                                
